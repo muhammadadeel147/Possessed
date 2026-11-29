@@ -14,6 +14,7 @@ export { Drain } from './spirits/drain';
 export { Tunnel } from './spirits/tunnel';
 export { Scramble } from './spirits/scramble';
 export { Tremor } from './spirits/tremor';
+export { Void } from './spirits/void/void';
 export { createMotionPolicy, flashGuard } from './host/motion';
 export { getPossessedHost, destroyPossessedHost, PossessedHost } from './host/possessed-host';
 export { BrowserSpeech, FakeSpeech } from './host/speech-port';
@@ -31,6 +32,7 @@ import { Drain } from './spirits/drain';
 import { Tunnel } from './spirits/tunnel';
 import { Scramble } from './spirits/scramble';
 import { Tremor } from './spirits/tremor';
+import { Void } from './spirits/void/void';
 import type { PossessedHost } from './host/possessed-host';
 
 export interface PossessionOptions {
@@ -63,6 +65,7 @@ export function createPossession(
   registry.register(new Tunnel());
   registry.register(new Scramble());
   registry.register(new Tremor());
+  registry.register(new Void());
 
   const context = (signal: AbortSignal): SpiritContext => ({
     doc,

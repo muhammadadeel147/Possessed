@@ -26,6 +26,8 @@ export function SpiritsPlayground() {
   const [scrambleI, setScrambleI] = useState(0.7);
   const [tremorOn, setTremorOn] = useState(false);
   const [tremorI, setTremorI] = useState(0.6);
+  const [voidOn, setVoidOn] = useState(false);
+  const [voidI, setVoidI] = useState(0.8);
 
   useEffect(() => {
     const possession = createPossession(document, { calmMode: false });
@@ -86,6 +88,19 @@ export function SpiritsPlayground() {
     else { p.spirits.possess('tremor', getCtx(), tremorI); setTremorOn(true); }
   }, [tremorOn, tremorI, getCtx]);
 
+  // Void
+  const toggleVoid = useCallback(() => {
+    const p = possessionRef.current!;
+    if (voidOn) { p.spirits.exorcise('void'); setVoidOn(false); }
+    else { p.spirits.possess('void', getCtx(), voidI); setVoidOn(true); }
+  }, [voidOn, voidI, getCtx]);
+
+  const triggerAutoplay = useCallback(() => {
+    const doc = document;
+    const event = new KeyboardEvent('keydown', { key: 'A', bubbles: true, cancelable: true });
+    doc.dispatchEvent(event);
+  }, []);
+
   return (
     <div style={{ fontFamily: 'Inter, sans-serif', background: '#07060B', color: '#ECE6D9', minHeight: '100vh', padding: '32px' }}>
       <h1 style={{ fontFamily: '"IM Fell English SC", serif', fontSize: '2rem', marginBottom: '8px' }}>
@@ -121,6 +136,17 @@ export function SpiritsPlayground() {
 
         <SpiritCard name="🤚 The Tremor" condition="Motor tremor" active={tremorOn} intensity={tremorI}
           onToggle={toggleTremor} onIntensity={(v) => { setTremorI(v); if (tremorOn) possessionRef.current!.spirits.setIntensity('tremor', v); }} />
+
+        <SpiritCard name="🕳️ The Void" condition="Blindness / screen reader" active={voidOn} intensity={voidI}
+          onToggle={toggleVoid} onIntensity={(v) => { setVoidI(v); if (voidOn) possessionRef.current!.spirits.setIntensity('void', v); }}
+          extra={
+            voidOn
+              ? <button onClick={triggerAutoplay} style={{ marginTop: '8px', padding: '4px 12px', background: '#1C1926', color: '#7CFFB2', border: '1px solid #7CFFB2', cursor: 'pointer', fontSize: '12px', borderRadius: '3px' }}>
+                  ▶ Autoplay (A)
+                </button>
+              : null
+          }
+        />
       </div>
 
       <div>

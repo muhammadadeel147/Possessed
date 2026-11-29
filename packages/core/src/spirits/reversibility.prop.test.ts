@@ -19,12 +19,13 @@ import { Drain } from './drain';
 import { Tunnel } from './tunnel';
 import { Scramble } from './scramble';
 import { Tremor } from './tremor';
+import { Void } from './void/void';
 import { SpiritRegistry } from './registry';
 import { PossessedHost } from '../host/possessed-host';
 import { createMotionPolicy } from '../host/motion';
 import type { SpiritContext } from './types';
 
-type SpiritKey = 'fog' | 'drain' | 'tunnel' | 'scramble' | 'tremor';
+type SpiritKey = 'fog' | 'drain' | 'tunnel' | 'scramble' | 'tremor' | 'void';
 
 type Op =
   | { type: 'possess'; id: SpiritKey; intensity: number }
@@ -32,7 +33,7 @@ type Op =
   | { type: 'exorcise'; id: SpiritKey };
 
 const spiritId = fc.constantFrom<SpiritKey>(
-  'fog', 'drain', 'tunnel', 'scramble', 'tremor',
+  'fog', 'drain', 'tunnel', 'scramble', 'tremor', 'void',
 );
 const intensity = fc.float({ min: 0, max: 1, noNaN: true });
 
@@ -85,6 +86,7 @@ describe('Reversibility property test: all 5 spirits', () => {
           registry.register(new Tunnel());
           registry.register(new Scramble());
           registry.register(new Tremor());
+          registry.register(new Void());
 
           for (const op of ops) {
             try {
