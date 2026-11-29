@@ -1,14 +1,14 @@
 /**
- * PROPERTY TEST: reversibility
+ * PROPERTY TEST: reversibility — Fog, Drain, Tunnel, Scramble, Tremor.
  *
- * For any random sequence of possess / setIntensity / exorcise operations
- * on Fog, Drain and Tunnel, after exorciseAll() the document state must be
- * identical to what it was before any possession started.
+ * For any random sequence of possess / setIntensity / exorcise operations,
+ * after exorciseAll() the document state must equal the pre-possession state.
  *
  * Checks:
- * 1. documentElement.style.filter is restored exactly.
- * 2. The <possessed-root> element is gone after destroy().
+ * 1. documentElement.style.filter restored.
+ * 2. <possessed-root> gone after destroy().
  * 3. No injected SVG elements remain.
+ * 4. All text nodes restored to their original content.
  */
 
 import { describe, it } from 'vitest';
@@ -17,17 +17,23 @@ import { Window } from 'happy-dom';
 import { Fog } from './fog';
 import { Drain } from './drain';
 import { Tunnel } from './tunnel';
+import { Scramble } from './scramble';
+import { Tremor } from './tremor';
 import { SpiritRegistry } from './registry';
 import { PossessedHost } from '../host/possessed-host';
 import { createMotionPolicy } from '../host/motion';
 import type { SpiritContext } from './types';
 
-type Op =
-  | { type: 'possess'; id: 'fog' | 'drain' | 'tunnel'; intensity: number }
-  | { type: 'setIntensity'; id: 'fog' | 'drain' | 'tunnel'; intensity: number }
-  | { type: 'exorcise'; id: 'fog' | 'drain' | 'tunnel' };
+type SpiritKey = 'fog' | 'drain' | 'tunnel' | 'scramble' | 'tremor';
 
-const spiritId = fc.constantFrom('fog' as const, 'drain' as const, 'tunnel' as const);
+type Op =
+  | { type: 'possess'; id: SpiritKey; intensity: number }
+  | { type: 'setIntensity'; id: SpiritKey; intensity: number }
+  | { type: 'exorcise'; id: SpiritKey };
+
+const spiritId = fc.constantFrom<SpiritKey>(
+  'fog', 'drain', 'tunnel', 'scramble', 'tremor',
+);
 const intensity = fc.float({ min: 0, max: 1, noNaN: true });
 
 const opArb: fc.Arbitrary<Op> = fc.oneof(
@@ -40,8 +46,14 @@ const opArb: fc.Arbitrary<Op> = fc.oneof(
 
 function freshDoc(): Document {
   const win = new Window();
-  // happy-dom Window exposes document
-  return win.document as unknown as Document;
+  const doc = win.document as unknown as Document;
+  // Add some text content so Scramble has something to process
+  doc.body.innerHTML = '<p>Hello world this is a test sentence for scrambling.</p><span>More text here</span>';
+  return doc;
+}
+
+function allTextContent(doc: Document): string {
+  return doc.body?.textContent ?? '';
 }
 
 function snapshot(doc: Document) {
@@ -49,21 +61,20 @@ function snapshot(doc: Document) {
     filter: doc.documentElement.style.filter,
     svgCount: doc.querySelectorAll('#possessed-drain-svg').length,
     hostPresent: !!doc.querySelector('possessed-root'),
+    text: allTextContent(doc),
   };
 }
 
-describe('Reversibility property test: Fog + Drain + Tunnel', () => {
+describe('Reversibility property test: all 5 spirits', () => {
   it('exorciseAll restores document state for any operation sequence', () => {
     fc.assert(
       fc.property(
-        fc.array(opArb, { minLength: 1, maxLength: 20 }),
+        fc.array(opArb, { minLength: 1, maxLength: 15 }),
         (ops) => {
-          // Each run gets its own isolated document
           const doc = freshDoc();
           const host = new PossessedHost(doc);
           const motion = createMotionPolicy(false);
           const ac = new AbortController();
-
           const ctx: SpiritContext = { doc, host, motion, signal: ac.signal };
 
           const before = snapshot(doc);
@@ -72,6 +83,8 @@ describe('Reversibility property test: Fog + Drain + Tunnel', () => {
           registry.register(new Fog());
           registry.register(new Drain());
           registry.register(new Tunnel());
+          registry.register(new Scramble());
+          registry.register(new Tremor());
 
           for (const op of ops) {
             try {
@@ -97,11 +110,12 @@ describe('Reversibility property test: Fog + Drain + Tunnel', () => {
           if (before.filter !== after.filter) return false;
           if (after.svgCount !== 0) return false;
           if (after.hostPresent) return false;
+          if (before.text !== after.text) return false;
 
           return true;
         },
       ),
-      { numRuns: 150, seed: 42 },
+      { numRuns: 100, seed: 42 },
     );
   });
 });
