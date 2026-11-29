@@ -28,6 +28,8 @@ export function SpiritsPlayground() {
   const [tremorI, setTremorI] = useState(0.6);
   const [voidOn, setVoidOn] = useState(false);
   const [voidI, setVoidI] = useState(0.8);
+  const [possLevel, setPossLevel] = useState<number | null>(null);
+  const [auditing, setAuditing] = useState(false);
 
   useEffect(() => {
     const possession = createPossession(document, { calmMode: false });
@@ -101,6 +103,17 @@ export function SpiritsPlayground() {
     doc.dispatchEvent(event);
   }, []);
 
+  const runAudit = useCallback(async () => {
+    if (!possessionRef.current) return;
+    setAuditing(true);
+    try {
+      const level = await possessionRef.current.audit();
+      setPossLevel(level);
+    } finally {
+      setAuditing(false);
+    }
+  }, []);
+
   return (
     <div style={{ fontFamily: 'Inter, sans-serif', background: '#07060B', color: '#ECE6D9', minHeight: '100vh', padding: '32px' }}>
       <h1 style={{ fontFamily: '"IM Fell English SC", serif', fontSize: '2rem', marginBottom: '8px' }}>
@@ -109,6 +122,40 @@ export function SpiritsPlayground() {
       <p style={{ color: '#A49FB0', marginBottom: '32px', fontSize: '14px' }}>
         Dev page — toggle each spirit on this page. Haunted Hollow iframe below.
       </p>
+
+      {/* Possession meter */}
+      <div style={{ marginBottom: '32px', display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <button
+          onClick={runAudit}
+          disabled={auditing}
+          style={{ padding: '10px 20px', background: 'transparent', border: '2px solid #7CFFB2', color: '#7CFFB2', cursor: 'pointer', fontSize: '13px', fontWeight: 600, letterSpacing: '0.06em', borderRadius: '4px', opacity: auditing ? 0.5 : 1 }}
+        >
+          {auditing ? 'Auditing…' : 'Summon Audit'}
+        </button>
+        {possLevel !== null && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div
+              role="meter"
+              aria-valuenow={possLevel}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Possession level"
+              style={{ width: '200px', height: '12px', background: '#1C1926', borderRadius: '6px', overflow: 'hidden' }}
+            >
+              <div style={{
+                width: `${possLevel}%`,
+                height: '100%',
+                background: possLevel < 40 ? '#7CFFB2' : possLevel < 70 ? '#F5C66B' : '#E0485F',
+                borderRadius: '6px',
+                transition: 'width 600ms cubic-bezier(.2,.8,.2,1)',
+              }} />
+            </div>
+            <span style={{ fontSize: '14px', fontWeight: 700, color: possLevel < 40 ? '#7CFFB2' : possLevel < 70 ? '#F5C66B' : '#E0485F' }}>
+              {possLevel}% possessed
+            </span>
+          </div>
+        )}
+      </div>
 
       <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '32px' }}>
         <SpiritCard name="🌫️ The Fog" condition="Low vision" active={fogOn} intensity={fogI}
