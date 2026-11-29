@@ -17,12 +17,18 @@ The AI is used for exactly two tasks:
    - Create: `LanguageModel.create({ expectedInputs: [{ type: 'image' }], expectedOutputs: [{ type: 'text', languages: ['en'] }] })`.
    - In the extension, run it in an extension page (offscreen document or side panel), NOT the content script. First verify which contexts expose `LanguageModel` and write the finding into `docs/ARCHITECTURE.md`.
    - Reuse one session per task type. Use `session.clone()` per request to avoid context build-up. Destroy it on idle.
-3. **Cloud**: `workers/exorcist-ai` Cloudflare Worker (free tier, 10,000 neurons/day).
-   - `POST /describe-image` `{ imageBase64: string (JPEG ≤ 512px longest side), context: string ≤ 600 chars }` → `{ text, decorative: boolean }`
-   - `POST /name-element` `{ html: string ≤ 1500 chars, context: string ≤ 600 chars }` → `{ name }`
-   - Vision model: `@cf/meta/llama-3.2-11b-vision-instruct`. If Workers AI returns a licence-acceptance error, follow Cloudflare's model page instructions (a one-time `"agree"` prompt) and document it in the README.
-   - Text model: a small instruct model (≤ 8B) from the Workers AI catalogue. Pick one available on the free plan.
-   - CORS: allow the web app origin and `chrome-extension://*`. Body size limit 1 MB. Global daily cap (e.g. 800 calls) using a KV counter or Durable Object. Beyond the cap, return 429 so the client falls to the heuristic tier.
+3. **Cloud**: `workers/exorcist-ai` Cloudflare Worker. The Worker is a proxy with two backends, tried in order:
+   1. **Groq** (free tier, OpenAI-compatible API at `https://api.groq.com/openai/v1/chat/completions`). The key lives only in the Worker secret `GROQ_API_KEY` (`wrangler secret put GROQ_API_KEY`). Never put it in the repo, the extension or the web app.
+      - Vision: `qwen/qwen3.8-27b` with `reasoning_effort: "none"` (no thinking tokens). Each image costs 2,048 input tokens, so the free per-minute token limit allows only a few images per minute.
+      - Text (element names): `openai/gpt-oss-20b` with `include_reasoning: false`, `reasoning_effort: "low"`. A different model has its own rate-limit bucket.
+      - Put all instructions in the user message (Groq recommends no system prompt for reasoning models).
+   2. **Workers AI** binding `AI` (free tier, 10,000 neurons/day), used when Groq returns 429, 5xx, times out, or the key is missing.
+      - Vision: `@cf/meta/llama-3.2-11b-vision-instruct`. It needs a one-time licence acceptance (send the prompt `"agree"` once); document it in the README.
+      - Text: `@cf/meta/llama-3.1-8b-instruct`.
+   - `POST /describe-image` `{ imageBase64: string (JPEG ≤ 512px longest side), context: string ≤ 600 chars }` → `{ text, decorative: boolean, backend: 'groq' | 'workers-ai' }`
+   - `POST /name-element` `{ html: string ≤ 1500 chars, context: string ≤ 600 chars }` → `{ name, backend }`
+   - CORS: allow the web app origin and `chrome-extension://*`. Body size limit 1 MB. Global daily cap (e.g. 800 calls) using a KV counter. Beyond the cap, or when both backends fail, return 429 so the client falls to the heuristic tier.
+   - Privacy copy must say page content is sent to Groq and, as a fallback, Cloudflare.
    - Cloud is opt-in in the extension (setting), on by default in the web demo.
 4. **Heuristic**: no AI.
    - Image: filename/`title`/`figcaption`/nearby heading → "Red running shoes". Tracking pixels and images ≤ 16px → decorative.

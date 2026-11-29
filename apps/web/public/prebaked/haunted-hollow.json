@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "about": "Reviewed alt text and accessible names for Haunted Hollow, keyed by data-hh-id (or data-hh-id|filename). Lets the demo exorcise with no AI and no network.",
+    "reviewed": "Hand-written and reviewed against the SVG illustrations. Regenerate a draft with `pnpm prebake` once the Worker is deployed, then review before replacing.",
+    "version": 1
+  },
+
+  "hero-image": { "kind": "image", "text": "Six lit ivory pillar candles glowing in a dark room" },
+  "decorative-divider": { "kind": "image", "text": "", "decorative": true },
+
+  "product-img-1": { "kind": "image", "text": "Black Amber Pillar Candle" },
+  "product-img-2": { "kind": "image", "text": "Memento Mori Skull Planter" },
+  "product-img-3": { "kind": "image", "text": "Midnight Elixir Potion Bottle" },
+  "product-img-4": { "kind": "image", "text": "Rider-Hollow Tarot Deck" },
+  "product-img-5": { "kind": "image", "text": "Raven Sentinels Bookends" },
+  "product-img-6": { "kind": "image", "text": "Crystal Oracle Orb" },
+
+  "product-detail-img|IMG_9154.jpg.svg": { "kind": "image", "text": "Cream pillar candle with wax drips and a single flame, banded with a Black Amber label" },
+  "product-detail-img|IMG_7703.jpg.svg": { "kind": "image", "text": "White skull planter with green shoots growing from its crown" },
+  "product-detail-img|DSC_0042.jpg.svg": { "kind": "image", "text": "Violet glass potion bottle with a cork stopper and a Midnight Elixir label" },
+  "product-detail-img|P1040892.jpg.svg": { "kind": "image", "text": "The Moon tarot card, gold-edged with a crescent moon and stars, on top of the deck" },
+  "product-detail-img|DSCF2201.jpg.svg": { "kind": "image", "text": "Pair of black cast-iron raven bookends with red eyes, holding a row of old books" },
+  "product-detail-img|IMG_3317.jpg.svg": { "kind": "image", "text": "Violet crystal ball with misty swirls, resting on a black pedestal" },
+
+  "product-link-1": { "kind": "name", "text": "Black Amber Pillar Candle" },
+  "product-link-2": { "kind": "name", "text": "Memento Mori Skull Planter" },
+  "product-link-3": { "kind": "name", "text": "Midnight Elixir Potion Bottle" },
+  "product-link-4": { "kind": "name", "text": "Rider-Hollow Tarot Deck" },
+  "product-link-5": { "kind": "name", "text": "Raven Sentinels Bookends" },
+  "product-link-6": { "kind": "name", "text": "Crystal Oracle Orb" },
+
+  "cart-btn": { "kind": "name", "text": "Open basket" },
+  "search-btn": { "kind": "name", "text": "Search the shop" },
+  "cart-close-btn": { "kind": "name", "text": "Close basket" },
+  "wishlist-btn-1": { "kind": "name", "text": "Add Black Amber Candle to wishlist" },
+  "wishlist-btn-2": { "kind": "name", "text": "Add Skull Planter to wishlist" },
+  "wishlist-btn-3": { "kind": "name", "text": "Add Potion Bottle to wishlist" },
+  "qty-minus": { "kind": "name", "text": "Decrease quantity" },
+  "qty-plus": { "kind": "name", "text": "Increase quantity" },
+  "social-twitter": { "kind": "name", "text": "Haunted Hollow on X" },
+  "social-instagram": { "kind": "name", "text": "Haunted Hollow on Instagram" }
+}

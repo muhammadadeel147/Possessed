@@ -35,6 +35,26 @@ export { TargetSizeFixer } from './fixers/target-size';
 export { ReportOnlyFixer } from './fixers/report-only';
 export { FakeButtonFixer, findFakeButtons } from './fixers/fake-button';
 export { createDefaultFixerRegistry, applyRuleFixers } from './fixers/defaults';
+export type { RegistryOptions } from './fixers/defaults';
+export { createImageAltFixer, createAccessibleNameFixer } from './fixers/ai-fixers';
+export type { AiFixerOptions } from './fixers/ai-fixers';
+export { buildImageRequest, buildElementRequest } from './fixers/ai-context';
+
+// AI layer
+export type { AiSource, AiAnswer, AiProvider, ImageRequest, ElementRequest, PreparedImage } from './ai/types';
+export { TieredAi } from './ai/describe';
+export type { TieredAnswer, TieredAiOptions } from './ai/describe';
+export { altTextPrompt, nameElementPrompt, postProcess, isGeneric, ALT_MAX, NAME_MAX, GENERIC_WORDS } from './ai/prompts';
+export { MemoryCache, KeyValueCache, IndexedDbCache, createWebCache } from './ai/cache';
+export type { CachePort, KeyValueStore } from './ai/cache';
+export { prepareImage } from './ai/image-prep';
+export { sha256Hex } from './ai/hash';
+export { PrebakedProvider } from './ai/providers/prebaked';
+export type { PrebakedEntry, PrebakedMap } from './ai/providers/prebaked';
+export { OnDeviceProvider } from './ai/providers/on-device';
+export type { Availability, LanguageModelApi, LanguageModelSession } from './ai/providers/on-device';
+export { CloudProvider } from './ai/providers/cloud';
+export { HeuristicProvider, humaniseFilename } from './ai/providers/heuristic';
 export type { Fixer, FixResult, FixSource, FixerContext } from './fixers/types';
 export { fixContrast } from './color/adjust';
 export { relativeLuminance, contrastRatio, parseColour, resolveBackground, isLargeText } from './color/contrast-math';

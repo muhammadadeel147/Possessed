@@ -31,16 +31,13 @@ export function HauntedHollow() {
     };
   }, []);
 
-  // Dev/test hook: lets Playwright run the rule fixers against this page.
-  // Not present in production builds.
+  // Dev/test hook: lets Playwright and scripts/generate-prebaked.ts drive the
+  // fixers against this page. Not present in production builds.
   useEffect(() => {
     if (!import.meta.env.DEV) return;
     let cancelled = false;
-    void import('@possessed/core').then((core) => {
-      if (cancelled) return;
-      (window as unknown as { __possessed?: unknown }).__possessed = {
-        applyRuleFixers: () => core.applyRuleFixers(document),
-      };
+    void import('./dev-hook').then(({ installDevHook }) => {
+      if (!cancelled) installDevHook();
     });
     return () => {
       cancelled = true;

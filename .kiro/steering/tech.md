@@ -14,7 +14,7 @@ inclusion: always
 - **Diffs:** `diff` (jsdiff) for the Grimoire.
 - **Colour math:** `culori` (OKLCH conversion, WCAG contrast).
 - **Testing:** Vitest + jsdom/happy-dom for unit tests. **fast-check** for property-based tests. Playwright for e2e (web app and the extension loaded via a persistent context).
-- **Cloud AI fallback:** Cloudflare Worker (`wrangler`) with the Workers AI binding, model `@cf/meta/llama-3.2-11b-vision-instruct` for images and a small text model for labels. Free tier only.
+- **Cloud AI fallback:** Cloudflare Worker (`wrangler`) acting as a proxy. Backend 1: Groq free tier (`qwen/qwen3.8-27b` for images, `openai/gpt-oss-20b` for labels). Backend 2: the Workers AI binding (`@cf/meta/llama-3.2-11b-vision-instruct`, `@cf/meta/llama-3.1-8b-instruct`) when Groq is rate-limited or down. Free tiers only. See `ai-layer.md`.
 - **On-device AI:** Chrome built-in Prompt API (`LanguageModel`, Gemini Nano) with image input.
 - **Hosting:** Web app on Cloudflare Pages / Vercel / Netlify free tier.
 - **Lint/format:** ESLint (typescript-eslint, jsx-a11y, react-hooks) + Prettier.
@@ -29,7 +29,7 @@ inclusion: always
 7. **Privacy:** Never send page content to the cloud without the user opting in (setting: "Allow cloud AI fallback", default ON for the web demo and OFF→prompt in the extension). On-device AI is always preferred.
 8. **Tests are part of done.** Every task adds or updates tests. Property-based tests for every pure algorithm (contrast fixer, scoring, scramble invariants, reversibility, message splitting).
 9. **Small commits.** One logical change per commit, conventional commit messages (`feat(core): add the drain spirit`).
-10. **Secrets:** No API keys in the repo or the extension bundle. The Cloudflare Worker uses its own binding and needs no key.
+10. **Secrets:** No API keys in the repo, the web app or the extension bundle. The only key, `GROQ_API_KEY`, is a Cloudflare Worker secret set with `wrangler secret put`. Local dev reads it from `workers/exorcist-ai/.dev.vars`, which is git-ignored.
 
 ## Commands (keep these working)
 - `pnpm install`

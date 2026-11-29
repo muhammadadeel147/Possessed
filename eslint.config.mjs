@@ -20,6 +20,7 @@ export default [
       '**/postcss.config.cjs',
       'playwright.config.ts',
       'tests/e2e/**',
+      'scripts/**',
     ],
   },
   {

@@ -3,13 +3,21 @@ main = "src/index.ts"
 compatibility_date = "2024-11-27"
 compatibility_flags = ["nodejs_compat"]
 
+# Workers AI — fallback backend when Groq is rate-limited or down.
 [ai]
 binding = "AI"
 
+# Daily call counter. Create it once with:
+#   npx wrangler kv namespace create RATE_LIMIT
+# then paste the printed id below.
 [[kv_namespaces]]
 binding = "RATE_LIMIT"
 id = "PLACEHOLDER_KV_ID"
 
 [vars]
 DAILY_CAP = "800"
-WEB_ORIGIN = "https://possessed.pages.dev"
+# Web origins allowed to call the Worker (localhost and chrome-extension:// are always allowed).
+ALLOWED_ORIGINS = "https://possessed.pages.dev"
+
+# Secret (never commit it): npx wrangler secret put GROQ_API_KEY
+# Local dev reads it from .dev.vars (git-ignored); see .dev.vars.example.
