@@ -31,6 +31,23 @@ export function HauntedHollow() {
     };
   }, []);
 
+  // Dev/test hook: lets Playwright run the rule fixers against this page.
+  // Not present in production builds.
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    let cancelled = false;
+    void import('@possessed/core').then((core) => {
+      if (cancelled) return;
+      (window as unknown as { __possessed?: unknown }).__possessed = {
+        applyRuleFixers: () => core.applyRuleFixers(document),
+      };
+    });
+    return () => {
+      cancelled = true;
+      delete (window as unknown as { __possessed?: unknown }).__possessed;
+    };
+  }, []);
+
   // Scroll to top on route change
   useEffect(() => {
     window.scrollTo(0, 0);

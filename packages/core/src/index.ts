@@ -27,6 +27,17 @@ export { possessionLevel, breakdown } from './audit/score';
 export { intensitiesFromAudit } from './audit/spirit-coupling';
 export { EventBus } from './exorcism/events';
 export type { PossessionEvent } from './exorcism/events';
+export { FixerRegistry } from './fixers/registry';
+export { ContrastFixer } from './fixers/contrast';
+export { FormLabelFixer } from './fixers/form-label';
+export { HtmlLangFixer } from './fixers/html-lang';
+export { TargetSizeFixer } from './fixers/target-size';
+export { ReportOnlyFixer } from './fixers/report-only';
+export { FakeButtonFixer, findFakeButtons } from './fixers/fake-button';
+export { createDefaultFixerRegistry, applyRuleFixers } from './fixers/defaults';
+export type { Fixer, FixResult, FixSource, FixerContext } from './fixers/types';
+export { fixContrast } from './color/adjust';
+export { relativeLuminance, contrastRatio, parseColour, resolveBackground, isLargeText } from './color/contrast-math';
 
 import type { SpiritId, SpiritContext } from './spirits/types';
 import { getPossessedHost, destroyPossessedHost } from './host/possessed-host';

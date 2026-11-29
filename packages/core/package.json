@@ -26,6 +26,7 @@
     "dom-accessibility-api": "^0.6.3"
   },
   "devDependencies": {
+    "@types/culori": "^4.0.1",
     "@vitest/coverage-v8": "^2.0.0",
     "fast-check": "^3.22.0",
     "happy-dom": "^15.0.0",

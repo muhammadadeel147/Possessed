@@ -81,7 +81,7 @@ function normaliseViolations(
     nodes: r.nodes.map((n): ViolationNode => ({
       selector: Array.isArray(n.target) ? n.target.join(' ') : String(n.target),
       html: n.html,
-      target: null, // populated below when we can resolve
+      target: n.element ?? null,
     })),
   }));
 }
@@ -110,7 +110,8 @@ async function runAxe(
       context,
       {
         runOnly: { type: 'tag', values: tags as string[] },
-        // Don't set resultTypes to get full details
+        // Without this, result nodes carry no live element reference.
+        elementRef: true,
       },
       (err, results) => {
         signal?.removeEventListener('abort', onAbort);
@@ -131,10 +132,9 @@ export async function runAudit(
   const start = performance.now();
   const scope = options.scope ?? doc;
 
-  const [wcagResults, bpResults] = await Promise.all([
-    runAxe(doc, scope, WCAG_TAGS, options.signal),
-    runAxe(doc, scope, BEST_PRACTICE_TAGS, options.signal),
-  ]);
+  // axe-core allows only one run at a time, so the passes must be sequential.
+  const wcagResults = await runAxe(doc, scope, WCAG_TAGS, options.signal);
+  const bpResults = await runAxe(doc, scope, BEST_PRACTICE_TAGS, options.signal);
 
   const violations: Violation[] = [
     ...normaliseViolations(wcagResults.violations, false),
