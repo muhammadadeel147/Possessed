@@ -88,7 +88,7 @@ function SpiritCard({ spirit, seance, backend, disabled }: {
       : `${spirit.violations} linked violation${spirit.violations === 1 ? '' : 's'}`;
 
   return (
-    <li className={`sc-card${spirit.active ? ' sc-card-active' : ''}`}>
+    <li className={`sc-card${spirit.active ? ' sc-card-active' : ''}`} data-spirit={spirit.id}>
       <div className="sc-spirit-head">
         <SpiritGlyph id={spirit.id} />
         <div className="sc-spirit-title">

@@ -6,3 +6,5 @@ export type { ControllerOptions } from './controller';
 export { LocalBackend, speechVoiceNames } from './backend';
 export type { ConsoleBackend, OnDeviceControls, PermissionControls, LocalBackendOptions } from './backend';
 export { SeanceConsole } from './ui/SeanceConsole';
+export { SpiritGlyph } from './ui/glyphs';
+export { SourceBadge, ReviewBadge } from './ui/controls';

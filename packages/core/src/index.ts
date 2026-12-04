@@ -15,6 +15,7 @@ export { Fog } from './spirits/fog';
 export { Drain } from './spirits/drain';
 export { Tunnel } from './spirits/tunnel';
 export { Scramble } from './spirits/scramble';
+export { scrambleText, lcgRng } from './spirits/scramble-core';
 export { Tremor } from './spirits/tremor';
 export { Void } from './spirits/void/void';
 export { createMotionPolicy, flashGuard } from './host/motion';
