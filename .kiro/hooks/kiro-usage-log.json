@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Kiro usage logger",
+      "trigger": "Stop",
+      "description": "H6: when the agent finishes, log what was built and which Kiro feature helped, if it is not logged yet.",
+      "action": {
+        "type": "agent",
+        "prompt": "If this turn built or changed a feature (not just answered a question) and docs/KIRO_USAGE.md has no bullet for it yet, append one dated bullet to its running log: what was built and which Kiro feature (spec, steering, hook, MCP, property test) helped most and how. Keep it under 40 words and factual. Otherwise do nothing."
+      }
+    }
+  ]
+}

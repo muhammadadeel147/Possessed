@@ -12,6 +12,7 @@ import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
 import { possessionLevel } from './score';
 import type { Violation } from './axe';
+import { runs } from '../test-support/runs';
 
 const impactArb = fc.constantFrom<Violation['impact']>(
   'critical', 'serious', 'moderate', 'minor',
@@ -39,7 +40,7 @@ describe('possessionLevel property tests', () => {
         const level = possessionLevel(violations);
         return level >= 0 && level <= 100;
       }),
-      { numRuns: 500 },
+      { numRuns: runs(500) },
     );
   });
 
@@ -56,7 +57,7 @@ describe('possessionLevel property tests', () => {
         const after = possessionLevel(withExtra);
         return after >= before;
       }),
-      { numRuns: 300 },
+      { numRuns: runs(300) },
     );
   });
 
@@ -73,7 +74,7 @@ describe('possessionLevel property tests', () => {
           return reduced <= full;
         },
       ),
-      { numRuns: 300 },
+      { numRuns: runs(300) },
     );
   });
 
@@ -84,7 +85,7 @@ describe('possessionLevel property tests', () => {
         const shuffled = [...violations].sort(() => ((seed % 7) > 3 ? 1 : -1));
         return possessionLevel(violations) === possessionLevel(shuffled);
       }),
-      { numRuns: 300 },
+      { numRuns: runs(300) },
     );
   });
 });

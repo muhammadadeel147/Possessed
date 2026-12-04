@@ -12,6 +12,7 @@ import { Window } from 'happy-dom';
 import { Exorcism } from './orchestrator';
 import { EventBus } from './events';
 import { fakeAudit, fakeFixer, registryOf } from './test-fakes';
+import { runs } from '../test-support/runs';
 
 const RULES = ['image-alt', 'button-name', 'color-contrast', 'target-size'] as const;
 const IMPACT = { 'image-alt': 'critical', 'button-name': 'critical', 'color-contrast': 'serious', 'target-size': 'serious' } as const;
@@ -70,7 +71,7 @@ describe('Exorcism undoAll property', () => {
           return doc.documentElement.outerHTML === original;
         },
       ),
-      { numRuns: 150, seed: 7 },
+      { numRuns: runs(150), seed: 7 },
     );
   });
 });

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Scaffold new fixer or spirit",
+      "trigger": "PostFileCreate",
+      "description": "H5: when a new source file is created in packages/core/src/fixers or packages/core/src/spirits, scaffold it to the contract, register it and add tests.",
+      "matcher": "packages[\\\\/]core[\\\\/]src[\\\\/](fixers|spirits)[\\\\/][^\\\\/]+(?<!\\.test)\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new file was created in packages/core/src/fixers or packages/core/src/spirits. Scaffold it to match the contract in .kiro/steering/spirits.md (spirits) or packages/core/src/fixers/types.ts (fixers): fixes may change or add attributes but never remove one, and every change must be undoable exactly. Register it in the matching registry, export it from packages/core/src/index.ts, and create a unit test plus a reversibility or undo property test (*.prop.test.ts) using runs() from src/test-support/runs.ts."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Self-exorcism",
+      "trigger": "PostFileSave",
+      "description": "H4: after saving a component in apps/web/src, packages/console/src/ui or apps/extension/src/sidepanel, run Possessed's own axe audit and fix serious or critical violations.",
+      "matcher": "(apps[\\\\/]web[\\\\/]src|packages[\\\\/]console[\\\\/]src[\\\\/]ui|apps[\\\\/]extension[\\\\/]src[\\\\/]sidepanel)[\\\\/].*\\.(tsx|css)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A Possessed UI file was just saved. Before finishing this task, run `pnpm test:self` (axe on the landing page, the /seance console, the sample Grimoire and the extension side panel; it starts `pnpm dev` if it is not running). Fix any serious or critical violation the change introduced. Possessed must pass its own audit."
+      }
+    }
+  ]
+}

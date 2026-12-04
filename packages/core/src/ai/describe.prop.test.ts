@@ -10,6 +10,7 @@ import { TieredAi } from './describe';
 import { MemoryCache } from './cache';
 import { GENERIC_WORDS, NAME_MAX, ALT_MAX } from './prompts';
 import type { AiAnswer, AiProvider, AiSource, ElementRequest, ImageRequest } from './types';
+import { runs } from '../test-support/runs';
 
 const imageReq = (over: Partial<ImageRequest> = {}): ImageRequest => ({
   src: 'https://shop.test/IMG_4821.jpg', inLinkOrButton: false, context: 'Page: Shop',
@@ -71,7 +72,7 @@ describe('TieredAi property', () => {
           !GENERIC_WORDS.includes(lower)
         );
       }),
-      { numRuns: 400 },
+      { numRuns: runs(400) },
     );
   });
 });

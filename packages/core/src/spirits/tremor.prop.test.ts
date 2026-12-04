@@ -8,6 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
 import { tremorOffset, tremorMaxAmplitude } from './tremor';
+import { runs } from '../test-support/runs';
 
 describe('tremorOffset property tests', () => {
   it('magnitude never exceeds maxAmplitude', () => {
@@ -23,7 +24,7 @@ describe('tremorOffset property tests', () => {
           return magnitude <= maxAmp + 0.001;
         },
       ),
-      { numRuns: 1000 },
+      { numRuns: runs(1000) },
     );
   });
 
@@ -36,7 +37,7 @@ describe('tremorOffset property tests', () => {
         ).filter(([a, b]) => a <= b),
         ([low, high]) => tremorMaxAmplitude(low) <= tremorMaxAmplitude(high) + 0.001,
       ),
-      { numRuns: 500 },
+      { numRuns: runs(500) },
     );
   });
 });

@@ -16,6 +16,7 @@
 import { describe, it } from 'vitest';
 import * as fc from 'fast-check';
 import { scrambleWord, scrambleText, lcgRng, tokenise } from './scramble-core';
+import { runs } from '../test-support/runs';
 
 /** Arbitrary word of only ASCII letters, length 1–20. */
 const wordArb = fc.stringMatching(/^[a-zA-Z]{1,20}$/);
@@ -31,7 +32,7 @@ describe('scrambleWord property tests', () => {
         const result = scrambleWord(word, rng, intensity);
         return result.length === word.length;
       }),
-      { numRuns: 500 },
+      { numRuns: runs(500) },
     );
   });
 
@@ -46,7 +47,7 @@ describe('scrambleWord property tests', () => {
           result[result.length - 1]!.toLowerCase() === word[word.length - 1]!.toLowerCase()
         );
       }),
-      { numRuns: 500 },
+      { numRuns: runs(500) },
     );
   });
 
@@ -61,7 +62,7 @@ describe('scrambleWord property tests', () => {
           return scrambleWord(word, rng, intensity) === word;
         },
       ),
-      { numRuns: 300 },
+      { numRuns: runs(300) },
     );
   });
 });
@@ -96,7 +97,7 @@ describe('scrambleText property tests', () => {
         }
         return true;
       }),
-      { numRuns: 300 },
+      { numRuns: runs(300) },
     );
   });
 
@@ -122,7 +123,7 @@ describe('scrambleText property tests', () => {
         }
         return true;
       }),
-      { numRuns: 300 },
+      { numRuns: runs(300) },
     );
   });
 });

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Property tests guard",
+      "trigger": "PostFileSave",
+      "description": "H2: after saving a pure algorithm (colour maths, score, scramble core, AI prompts and post-processing), run every core property test at 1,000+ cases and report shrunk counterexamples.",
+      "matcher": "packages[\\\\/]core[\\\\/]src[\\\\/](color[\\\\/][^\\\\/]+|audit[\\\\/]score|spirits[\\\\/]scramble-core|ai[\\\\/]prompts)(?<!\\.test)\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A pure algorithm in packages/core was just saved. Run `pnpm guard:props` from the repo root (every *.prop.test.ts with at least 1,000 fast-check runs). If a property fails, report the shrunk counterexample fast-check printed, explain which invariant it breaks, and fix the algorithm, not the property."
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import * as fc from 'fast-check';
 import { converter } from 'culori';
 import { fixContrast } from './adjust';
 import { parseColour, relativeLuminance, contrastRatio } from './contrast-math';
+import { runs } from '../test-support/runs';
 
 /** Build a CSS rgb() string from 0–255 components. */
 function rgb(r: number, g: number, b: number): string {
@@ -57,7 +58,7 @@ describe('fixContrast property tests', () => {
           return ratio >= best - 0.01; // unreachable: must be the best extreme
         },
       ),
-      { numRuns: 500, seed: 42 },
+      { numRuns: runs(500), seed: 42 },
     );
   });
 
@@ -80,7 +81,7 @@ describe('fixContrast property tests', () => {
         const diff = Math.abs(a.h - b.h);
         return Math.min(diff, 360 - diff) < 10;
       }),
-      { numRuns: 500, seed: 42 },
+      { numRuns: runs(500), seed: 42 },
     );
   });
 
@@ -90,7 +91,7 @@ describe('fixContrast property tests', () => {
         const fixedCss = fixContrast(rgb(fr, fg, fb), rgb(br, bg, bb), target);
         return typeof fixedCss === 'string' && fixedCss.length > 0;
       }),
-      { numRuns: 300 },
+      { numRuns: runs(300) },
     );
   });
 });
@@ -150,7 +151,7 @@ describe('fixer undo property test', () => {
           return restoredHtml === originalHtml;
         },
       ),
-      { numRuns: 20 },
+      { numRuns: runs(20) },
     );
   });
 });

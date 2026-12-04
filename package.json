@@ -19,7 +19,9 @@
     "build:api": "tsx scripts/build-api.ts",
     "prebake": "tsx scripts/generate-prebaked.ts",
     "demo:grimoire": "tsx scripts/capture-demo-grimoire.ts",
-    "og": "tsx scripts/make-og.ts"
+    "og": "tsx scripts/make-og.ts",
+    "guard:props": "node scripts/property-guard.mjs",
+    "test:self": "playwright test tests/e2e/web-app.test.ts tests/e2e/extension.test.ts -g \"self-exorcism|own audit\" --workers=1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

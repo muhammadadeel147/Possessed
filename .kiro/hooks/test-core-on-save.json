@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test core on save",
+      "trigger": "PostFileSave",
+      "description": "H1: after a non-test file under packages/core/src is saved, run its related Vitest tests and fix failures before continuing.",
+      "matcher": "packages[\\\\/]core[\\\\/]src[\\\\/].*(?<!\\.test)\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A source file under packages/core/src was just saved. Run the Vitest tests related to it from packages/core: `npx vitest related <saved file> --run`. If any test fails, fix the cause before continuing with anything else, and do not weaken or delete the test to make it pass."
+      }
+    }
+  ]
+}

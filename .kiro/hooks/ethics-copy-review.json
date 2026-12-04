@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Ethics and copy review",
+      "trigger": "PostFileSave",
+      "description": "H3: after saving a .tsx file in apps/ or packages/console, a Markdown file in docs/, or README.md, review user-facing text against the ethics steering file.",
+      "matcher": "((apps|packages[\\\\/]console)[\\\\/].*\\.tsx|docs[\\\\/].*\\.md|README\\.md)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the user-facing text in the file just saved against .kiro/steering/accessibility-ethics.md. Flag and fix any language that portrays disabled people as monsters, victims or scary, and any banned phrase (\"suffer from\", \"victim of\", \"confined to\", \"the blind\", \"the disabled\"). Spooky language may describe barriers and the haunted website only. Also make sure Possessed never claims a page is \"fully accessible\". If the text is fine, say so in one line and continue."
+      }
+    }
+  ]
+}

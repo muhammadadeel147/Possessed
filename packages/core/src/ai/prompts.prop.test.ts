@@ -7,6 +7,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
 import { postProcess, ALT_MAX, NAME_MAX, GENERIC_WORDS, altTextPrompt, nameElementPrompt } from './prompts';
+import { runs } from '../test-support/runs';
 
 const prefixes = fc.constantFrom(
   '', 'image of ', 'Image of ', 'picture of ', 'An image showing ', 'a photo of ', '"', "'", '“',
@@ -38,7 +39,7 @@ describe('postProcess property', () => {
           !t.includes('<think>')
         );
       }),
-      { numRuns: 2000 },
+      { numRuns: runs(2000) },
     );
   });
 });

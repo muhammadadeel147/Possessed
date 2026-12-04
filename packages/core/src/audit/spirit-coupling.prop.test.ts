@@ -6,6 +6,7 @@ import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
 import { intensitiesFromAudit } from './spirit-coupling';
 import type { Violation } from './axe';
+import { runs } from '../test-support/runs';
 
 const impactArb = fc.constantFrom<Violation['impact']>(
   'critical', 'serious', 'moderate', 'minor',
@@ -38,7 +39,7 @@ describe('intensitiesFromAudit property tests', () => {
           return Object.values(result).every((v) => v >= 0 && v <= 1);
         },
       ),
-      { numRuns: 500 },
+      { numRuns: runs(500) },
     );
   });
 
@@ -51,7 +52,7 @@ describe('intensitiesFromAudit property tests', () => {
           return Object.keys(result).length === 6;
         },
       ),
-      { numRuns: 100 },
+      { numRuns: runs(100) },
     );
   });
 

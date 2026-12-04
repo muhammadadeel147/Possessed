@@ -24,6 +24,7 @@ import { SpiritRegistry } from './registry';
 import { PossessedHost } from '../host/possessed-host';
 import { createMotionPolicy } from '../host/motion';
 import type { SpiritContext } from './types';
+import { runs } from '../test-support/runs';
 
 type SpiritKey = 'fog' | 'drain' | 'tunnel' | 'scramble' | 'tremor' | 'void';
 
@@ -117,7 +118,7 @@ describe('Reversibility property test: all 5 spirits', () => {
           return true;
         },
       ),
-      { numRuns: 100, seed: 42 },
+      { numRuns: runs(100), seed: 42 },
     );
   });
 });
