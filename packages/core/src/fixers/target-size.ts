@@ -13,6 +13,23 @@ function snapshotHtml(el: Element): string {
   return el.outerHTML.slice(0, 2000);
 }
 
+/**
+ * An inline link inside running text. WCAG 2.5.8 exempts these, and padding
+ * them pushes into the neighbouring words, which creates new spacing failures.
+ */
+export function isInlineInText(el: Element): boolean {
+  const view = el.ownerDocument.defaultView;
+  if (!view) return false;
+  const display = view.getComputedStyle(el).display;
+  // Some DOM implementations report no display for default inline elements.
+  if (display ? display !== 'inline' : !['A', 'SPAN', 'ABBR', 'CODE'].includes(el.tagName)) return false;
+  const parent = el.parentElement;
+  if (!parent) return false;
+  return Array.from(parent.childNodes).some(
+    (n) => n !== el && n.nodeType === 3 && /[\p{L}\p{N}]/u.test(n.textContent ?? ''),
+  );
+}
+
 function getCssSelector(el: Element): string {
   if (el.id) return `#${CSS.escape(el.id)}`;
   return el.tagName.toLowerCase();
@@ -23,7 +40,7 @@ export const TargetSizeFixer: Fixer = {
   handles: ['target-size'],
 
   canFix(node: Element): boolean {
-    return node instanceof HTMLElement;
+    return node instanceof HTMLElement && !isInlineInText(node);
   },
 
   async fix(node: Element, _ctx: FixerContext): Promise<FixResult> {

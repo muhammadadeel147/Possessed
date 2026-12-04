@@ -11,13 +11,26 @@ import type { Fixer, FixResult, FixerContext } from './types';
 
 const GENERIC_TAGS = new Set(['DIV', 'SPAN']);
 
+/** Inside one of these, the element is already part of a real control. */
+const INTERACTIVE_ANCESTOR =
+  'a[href], button, summary, label, select, textarea, input, [role="button"], [role="link"], [role="menuitem"], [role="tab"], [role="option"], [tabindex]';
+
+/** A pointer cursor that is only inherited from the parent does not make an element clickable. */
+function ownPointer(el: Element): boolean {
+  if (getComputedStyle(el).cursor !== 'pointer') return false;
+  const parent = el.parentElement;
+  return !parent || getComputedStyle(parent).cursor !== 'pointer';
+}
+
 /** Elements that look and act like buttons but are not. */
 export function findFakeButtons(doc: Document): Element[] {
   const out: Element[] = [];
   for (const el of Array.from(doc.body.querySelectorAll('div, span'))) {
     if (el.closest('possessed-root')) continue;
     if (el.hasAttribute('role') || el.hasAttribute('tabindex')) continue;
-    if (el.hasAttribute('onclick') || getComputedStyle(el).cursor === 'pointer') {
+    // Giving it a role here would nest one control inside another (axe nested-interactive).
+    if (el.parentElement?.closest(INTERACTIVE_ANCESTOR)) continue;
+    if (el.hasAttribute('onclick') || ownPointer(el)) {
       // Skip wrappers: only leaf-ish elements with their own text.
       if ((el.textContent ?? '').trim() && !el.querySelector('a, button, input, select')) {
         out.push(el);
