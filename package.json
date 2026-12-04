@@ -20,6 +20,7 @@
     "prebake": "tsx scripts/generate-prebaked.ts",
     "demo:grimoire": "tsx scripts/capture-demo-grimoire.ts",
     "og": "tsx scripts/make-og.ts",
+    "screenshots": "tsx scripts/screenshots.ts",
     "guard:props": "node scripts/property-guard.mjs",
     "test:self": "playwright test tests/e2e/web-app.test.ts tests/e2e/extension.test.ts -g \"self-exorcism|own audit\" --workers=1"
   },
