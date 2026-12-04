@@ -77,6 +77,34 @@ describe('TieredAi property', () => {
 });
 
 describe('TieredAi ordering and cache', () => {
+  it('clear icon hints beat the AI (real Groq said "Add to Basket" for a wishlist heart)', async () => {
+    const cloud = ok('cloud', 'Add to Basket');
+    const ai = new TieredAi({ providers: [cloud] });
+    const res = await ai.nameElement(elementReq({ classHints: ['hh-wishlist-btn'] }));
+    expect(res).toMatchObject({ text: 'Add to wishlist', source: 'heuristic' });
+    expect(cloud.calls).toBe(0);
+  });
+
+  it('prebaked still wins over confident hints', async () => {
+    const prebaked = ok('prebaked', 'Add Skull Planter to wishlist');
+    const ai = new TieredAi({ providers: [prebaked, ok('cloud', 'x')] });
+    expect((await ai.nameElement(elementReq({ classHints: ['icon-heart'] }))).source).toBe('prebaked');
+  });
+
+  it('thin dividers are decorative and never sent to the AI', async () => {
+    const cloud = ok('cloud', 'Black Amber Pillar Candle product card');
+    const ai = new TieredAi({ providers: [cloud] });
+    const res = await ai.describeImage(imageReq({ width: 1200, height: 3 }));
+    expect(res).toMatchObject({ decorative: true, text: '', source: 'heuristic' });
+    expect(cloud.calls).toBe(0);
+  });
+
+  it('elements with no clear hint still go to the AI', async () => {
+    const cloud = ok('cloud', 'Open account settings');
+    const ai = new TieredAi({ providers: [cloud] });
+    expect((await ai.nameElement(elementReq({ classHints: ['btn', 'btn-ghost'] }))).source).toBe('cloud');
+  });
+
   it('uses the first tier with a good answer and skips later tiers', async () => {
     const onDevice = ok('on-device', 'Open cart');
     const cloud = ok('cloud', 'Cart thing');

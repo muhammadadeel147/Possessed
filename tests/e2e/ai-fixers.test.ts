@@ -68,4 +68,10 @@ test('without prebaked answers the heuristic still names everything', async ({ p
   const after = await nodesByRule(page);
   for (const rule of AI_RULES) expect(after[rule] ?? 0, `${rule} cleared by heuristic`).toBe(0);
   await expect(page.locator('[data-hh-id="social-instagram"]')).toHaveAttribute('aria-label', 'Instagram');
+  await expect(page.locator('[data-hh-id="cart-btn"]')).toHaveAttribute('aria-label', 'Open cart');
+  await expect(page.locator('[data-hh-id="wishlist-btn-2"]')).toHaveAttribute('aria-label', 'Add to wishlist');
+  await expect(page.locator('[data-hh-id="decorative-divider"]')).toHaveAttribute('alt', '');
+  // Each product image is named after its product, not the section heading.
+  await expect(page.locator('[data-hh-id="product-img-2"]')).toHaveAttribute('alt', 'Memento Mori Skull Planter');
+  await expect(page.locator('[data-hh-id="product-img-6"]')).toHaveAttribute('alt', 'Crystal Oracle Orb');
 });

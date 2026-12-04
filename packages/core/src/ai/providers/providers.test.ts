@@ -157,8 +157,11 @@ describe('HeuristicProvider', () => {
     }
   });
 
-  it('marks tiny images and tracking pixels decorative', async () => {
+  it('marks tiny images, thin dividers and tracking pixels decorative', async () => {
     expect((await h.describeImage(img({ width: 1, height: 1 }))).decorative).toBe(true);
+    expect((await h.describeImage(img({ width: 1200, height: 3 }))).decorative).toBe(true);
+    expect((await h.describeImage(img({ width: 2, height: 400 }))).decorative).toBe(true);
+    expect((await h.describeImage(img({ width: 300, height: 200, nearbyText: 'Orb' }))).decorative).toBeUndefined();
     expect((await h.describeImage(img({ src: 'https://t.test/pixel.gif' }))).decorative).toBe(true);
   });
 

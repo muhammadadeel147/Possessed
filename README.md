@@ -68,7 +68,7 @@ Optional variables: `DAILY_CAP` (default 800 calls per day per server instance) 
 
 **How the function is built.** The handler source lives in `apps/web/server/`. `pnpm build:api` bundles it into one self-contained file, `apps/web/api/ai.js`, which is committed. A test fails if that file is out of date.
 
-**Regenerating prebaked answers.** With a Groq key in `.env.local` and `pnpm dev` running, run `pnpm prebake`. It writes a draft to `apps/web/public/prebaked/haunted-hollow.generated.json` and prints a review table. Copy only the entries you approve into `haunted-hollow.json`.
+**Regenerating prebaked answers.** With a Groq key in `.env.local` and `pnpm dev` running, run `pnpm prebake`. It writes a draft to `scripts/output/haunted-hollow.generated.json` (git-ignored) and prints a review table. Copy only the entries you approve into `haunted-hollow.json`.
 
 ## License
 

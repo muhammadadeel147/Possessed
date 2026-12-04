@@ -6,7 +6,6 @@
 import type { ElementRequest, ImageRequest, PreparedImage } from '../ai/types';
 
 const HEADING = 'h1, h2, h3, h4, h5, h6, [role="heading"]';
-const CONTAINER = 'article, figure, li, section, [class*="card"], [class*="product"], div';
 
 function clean(s: string | null | undefined): string {
   return (s ?? '').replace(/\s+/g, ' ').trim();
@@ -55,8 +54,19 @@ export function nearestHeading(el: Element): string | undefined {
   return undefined;
 }
 
+/**
+ * The nearest ancestor that has its own text, e.g. the product card around an
+ * image link. Wrappers with no text (the link itself) are skipped. A live run
+ * found that stopping at the first "product"-classed wrapper gave every product
+ * image the section heading as alt text.
+ */
 function container(el: Element): Element | null {
-  return el.parentElement?.closest(CONTAINER) ?? null;
+  let node = el.parentElement;
+  for (let depth = 0; node && depth < 6; depth++, node = node.parentElement) {
+    if (node.tagName === 'BODY' || node.tagName === 'HTML') return null;
+    if (firstText(node)) return node;
+  }
+  return null;
 }
 
 function contextString(parts: (string | undefined)[]): string {

@@ -113,13 +113,30 @@ export function nameFromTokens(tokens: string[], role: 'button' | 'link'): strin
   return null;
 }
 
-function nameFromHref(href: string): string | null {
+/** Known social hosts and mailto/tel links. */
+function hostName(href: string): string | null {
   try {
     const url = new URL(href, 'https://site.invalid');
     if (url.protocol === 'mailto:') return 'Email us';
     if (url.protocol === 'tel:') return 'Call us';
+    return HOSTS[url.hostname.replace(/^www\./, '')] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Tiny images (≤ 16px both ways) and thin dividers/spacers (≤ 4px either way). */
+export function isDecorativeBySize(req: Pick<ImageRequest, 'width' | 'height'>): boolean {
+  if (req.width === undefined || req.height === undefined) return false;
+  return (req.width <= 16 && req.height <= 16) || req.width <= 4 || req.height <= 4;
+}
+
+function nameFromHref(href: string): string | null {
+  try {
+    const url = new URL(href, 'https://site.invalid');
+    const known = hostName(href);
+    if (known) return known;
     const host = url.hostname.replace(/^www\./, '');
-    if (HOSTS[host]) return HOSTS[host];
     const segs = url.pathname.split('/').filter(Boolean);
     const last = segs[segs.length - 1];
     if (!last) return host === 'site.invalid' ? 'Home' : host;
@@ -147,10 +164,8 @@ export class HeuristicProvider implements AiProvider {
   }
 
   async describeImage(req: ImageRequest): Promise<AiAnswer> {
-    const tiny = req.width !== undefined && req.height !== undefined && req.width <= 16 && req.height <= 16;
-    if (tiny || /(?:pixel|beacon|tracking|spacer)\b/i.test(req.src)) {
-      return { text: '', decorative: true, source: 'heuristic' };
-    }
+    const confident = this.confidentImage(req);
+    if (confident) return confident;
     const text =
       firstUseful(req.title, req.figcaption) ??
       humaniseFilename(req.src) ??
@@ -159,7 +174,24 @@ export class HeuristicProvider implements AiProvider {
     return { text, source: 'heuristic' };
   }
 
-  async nameElement(req: ElementRequest): Promise<AiAnswer> {
+  /**
+   * Answers precise enough to skip the AI: dividers/spacers/pixels for images.
+   * Real-Groq testing showed the vision model describes the full source image
+   * of a 3px divider, so these never go to an AI tier.
+   */
+  confidentImage(req: ImageRequest): AiAnswer | null {
+    return isDecorativeBySize(req) || /(?:pixel|beacon|tracking|spacer)\b/i.test(req.src)
+      ? { text: '', decorative: true, source: 'heuristic' }
+      : null;
+  }
+
+  /**
+   * Answers precise enough to skip the AI: author-provided text, symbol buttons,
+   * icon-dictionary matches and known social hosts. Real-Groq testing showed the
+   * model overrides clear hints (a heart icon with class "wishlist" became
+   * "Add to Basket" because of nearby text).
+   */
+  confidentName(req: ElementRequest): AiAnswer | null {
     const role = req.role === 'link' ? 'link' : 'button';
 
     const direct = firstUseful(req.title, req.describedBy);
@@ -170,6 +202,16 @@ export class HeuristicProvider implements AiProvider {
 
     const fromIcons = nameFromTokens(tokenise([...req.iconHints, ...req.classHints, ...req.dataHints]), role);
     if (fromIcons) return { text: fromIcons, source: 'heuristic' };
+
+    const host = req.href ? hostName(req.href) : null;
+    if (host) return { text: host, source: 'heuristic' };
+
+    return null;
+  }
+
+  async nameElement(req: ElementRequest): Promise<AiAnswer> {
+    const confident = this.confidentName(req);
+    if (confident) return confident;
 
     const fromHref = req.href ? nameFromHref(req.href) : null;
     if (fromHref) return { text: fromHref, source: 'heuristic' };

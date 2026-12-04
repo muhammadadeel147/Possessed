@@ -43,6 +43,21 @@ describe('image alt fixer', () => {
     expect(imgEl.getAttribute('alt')).toBe('Midnight Elixir Potion Bottle');
   });
 
+  it('uses the product name, not the section heading, for images in a product card', async () => {
+    // Same structure as Haunted Hollow: the image link has a "product" class and no text.
+    document.body.innerHTML =
+      '<section><h4>Featured Collection</h4><div class="hh-grid">' +
+      '<article class="hh-product-card"><a class="hh-product-img-link" href="/p/orb"><img src="/IMG_3317.jpg.svg"></a>' +
+      '<div class="hh-product-info"><p class="hh-product-name">Crystal Oracle Orb</p><p>Borosilicate glass.</p></div>' +
+      '</article></div></section>';
+    const imgEl = document.querySelector('img')!;
+    const req = buildImageRequest(imgEl, noFetch);
+    expect(req.nearbyText).toBe('Crystal Oracle Orb');
+    expect(req.context).toContain('Crystal Oracle Orb');
+    await createImageAltFixer({ ai: ai(), prepare: noFetch }).fix(imgEl, ctx);
+    expect(imgEl.getAttribute('alt')).toBe('Crystal Oracle Orb');
+  });
+
   it('uses aria-label for role="img"', async () => {
     document.body.innerHTML = '<div role="img" title="Moon phases chart"></div>';
     const div = document.querySelector('div')!;

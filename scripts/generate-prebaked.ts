@@ -19,7 +19,8 @@ import { products } from '../apps/web/src/haunted-hollow/products';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:5173';
 const API = (process.env.API_URL ?? `${BASE}/api`).replace(/\/+$/, '');
-const OUT = resolve('apps/web/public/prebaked/haunted-hollow.generated.json');
+// Outside public/ so drafts never ship with the site. Git-ignored.
+const OUT = resolve('scripts/output/haunted-hollow.generated.json');
 
 interface PrebakeRequest {
   key: string;

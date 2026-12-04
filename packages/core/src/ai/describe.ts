@@ -55,6 +55,7 @@ export class TieredAi {
       key,
       'alt',
       (p) => p.describeImage(req),
+      () => this.heuristic.confidentImage(req),
       () => this.heuristic.describeImage(req),
       FALLBACK_IMAGE,
     );
@@ -69,6 +70,7 @@ export class TieredAi {
       key,
       'name',
       (p) => p.nameElement(req),
+      () => this.heuristic.confidentName(req),
       () => this.heuristic.nameElement(req),
       fallback,
     );
@@ -78,6 +80,7 @@ export class TieredAi {
     key: string,
     kind: 'alt' | 'name',
     ask: (p: AiProvider) => Promise<AiAnswer | null>,
+    confident: () => AiAnswer | null,
     askHeuristic: () => Promise<AiAnswer>,
     fallback: string,
   ): Promise<TieredAnswer> {
@@ -88,8 +91,18 @@ export class TieredAi {
       // cache failures are not fatal
     }
 
+    let confidentChecked = false;
     for (const provider of this.providers) {
       if (this.disabled.has(provider.id)) continue;
+
+      // Reviewed prebaked answers come first. Before any AI tier, take a
+      // confident heuristic answer: it is cheaper and, in testing, more accurate.
+      if (provider.id !== 'prebaked' && !confidentChecked) {
+        confidentChecked = true;
+        const sure = this.clean(confident(), kind);
+        if (sure) return { ...sure, source: 'heuristic', cached: false };
+      }
+
       try {
         if (!(await provider.available())) continue;
         const answer = await ask(provider);
