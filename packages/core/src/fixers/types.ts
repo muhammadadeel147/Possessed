@@ -16,6 +16,11 @@ export interface FixResult {
   source: FixSource;
   needsReview: boolean;
   note?: string;
+  /**
+   * Restore the element exactly. Fixes must change or add attributes, never
+   * remove an existing one: re-adding it on undo moves it to the end of the tag,
+   * so outerHTML no longer matches (caught by the exorcism undo property test).
+   */
   undo: () => void;
 }
 

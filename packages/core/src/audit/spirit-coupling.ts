@@ -33,6 +33,11 @@ function matches(ruleId: string, patterns: string[]): boolean {
   return patterns.some((p) => ruleId === p || ruleId.startsWith(p));
 }
 
+/** Spirits that an axe rule feeds, e.g. 'image-alt' → ['void']. */
+export function spiritsForRule(ruleId: string): SpiritId[] {
+  return (Object.keys(SPIRIT_RULES) as SpiritId[]).filter((id) => matches(ruleId, SPIRIT_RULES[id]!));
+}
+
 function weightedCount(violations: Violation[], patterns: string[]): number {
   return violations
     .filter((v) => matches(v.id, patterns))

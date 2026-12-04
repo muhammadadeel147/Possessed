@@ -36,11 +36,19 @@ export function HauntedHollow() {
   useEffect(() => {
     if (!import.meta.env.DEV) return;
     let cancelled = false;
+    let unmountPanel: (() => void) | null = null;
     void import('./dev-hook').then(({ installDevHook }) => {
       if (!cancelled) installDevHook();
     });
+    // Read once at mount; the panel is a dev tool, not part of routing.
+    if (new URLSearchParams(window.location.search).has('ritual')) {
+      void import('./dev-ritual-panel').then(({ mountRitualPanel }) => {
+        if (!cancelled) unmountPanel = mountRitualPanel();
+      });
+    }
     return () => {
       cancelled = true;
+      unmountPanel?.();
       delete (window as unknown as { __possessed?: unknown }).__possessed;
     };
   }, []);

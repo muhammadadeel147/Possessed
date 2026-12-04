@@ -9,6 +9,9 @@ import {
   buildImageRequest,
   CloudProvider,
   createDefaultFixerRegistry,
+  createPossession,
+  exportJson,
+  exportMarkdown,
   MemoryCache,
   PrebakedProvider,
   prepareImage,
@@ -61,6 +64,24 @@ export function installDevHook(): void {
       return applyRuleFixers(document, createDefaultFixerRegistry({ ai: { ai } }));
     },
     collectPrebakeRequests,
+    /** Full exorcism (audit → ordered fixes → re-audits → Grimoire). Prebaked + heuristic unless an endpoint is given. */
+    ritual: async (options: { pacingMs?: number; endpoint?: string; usePrebaked?: boolean } = {}) => {
+      const providers = [
+        ...(options.usePrebaked === false ? [] : [prebaked]),
+        ...(options.endpoint ? [new CloudProvider({ endpoint: options.endpoint })] : []),
+      ];
+      const ai = new TieredAi({ providers, cache: new MemoryCache() });
+      const possession = createPossession(document, { calmMode: true });
+      try {
+        await possession.audit();
+        const { summary, grimoire } = await possession
+          .ritual({ fixers: createDefaultFixerRegistry({ ai: { ai } }), pacingMs: options.pacingMs ?? 0, follow: false })
+          .run();
+        return { summary, stats: grimoire.stats, markdown: exportMarkdown(grimoire), json: exportJson(grimoire) };
+      } finally {
+        possession.destroy();
+      }
+    },
   };
 
   (window as unknown as { __possessed?: typeof hook }).__possessed = hook;

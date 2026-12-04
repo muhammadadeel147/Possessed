@@ -5,6 +5,12 @@ type ChangeListener = (id: SpiritId, intensity: number, active: boolean) => void
 export class SpiritRegistry {
   private readonly _spirits = new Map<SpiritId, Spirit>();
   private readonly _listeners = new Set<ChangeListener>();
+  private readonly _intensity = new Map<SpiritId, number>();
+
+  /** Last intensity set through the registry for an active spirit, or undefined. */
+  intensityOf(id: SpiritId): number | undefined {
+    return this._spirits.get(id)?.active ? this._intensity.get(id) : undefined;
+  }
 
   register(spirit: Spirit): void {
     this._spirits.set(spirit.id, spirit);
@@ -18,6 +24,7 @@ export class SpiritRegistry {
     const spirit = this._spirits.get(id);
     if (!spirit) throw new Error(`Spirit "${id}" not registered`);
     spirit.possess(ctx, intensity);
+    this._intensity.set(id, intensity);
     this._emit(id, intensity, spirit.active);
   }
 
@@ -25,6 +32,7 @@ export class SpiritRegistry {
     const spirit = this._spirits.get(id);
     if (!spirit) throw new Error(`Spirit "${id}" not registered`);
     spirit.setIntensity(intensity);
+    this._intensity.set(id, intensity);
     this._emit(id, intensity, spirit.active);
   }
 
@@ -32,6 +40,7 @@ export class SpiritRegistry {
     const spirit = this._spirits.get(id);
     if (!spirit) return;
     spirit.exorcise();
+    this._intensity.delete(id);
     this._emit(id, 0, false);
   }
 

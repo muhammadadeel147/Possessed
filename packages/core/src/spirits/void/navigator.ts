@@ -61,6 +61,20 @@ export class VoidNavigator {
     signal.addEventListener('abort', () => this.detach(), { once: true });
   }
 
+  /** Replace the reading order (e.g. after a fix gave an element a name). Keeps the position. */
+  setNodes(nodes: VirtualNode[]): void {
+    const current = this.currentNode?.el;
+    this._nodes = nodes;
+    this._unnamedCount = nodes.filter((n) => n.unnamed).length;
+    const kept = current ? nodes.findIndex((n) => n.el === current) : -1;
+    this._idx = kept >= 0 ? kept : Math.min(this._idx, nodes.length - 1);
+  }
+
+  /** Index of the reading-order item for an element, or -1. */
+  indexOf(el: Element): number {
+    return this._nodes.findIndex((n) => n.el === el || n.el.contains(el));
+  }
+
   detach(): void {
     this._stopAutoplay();
     this._speech?.cancel();

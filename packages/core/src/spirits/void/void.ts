@@ -96,6 +96,21 @@ export class Void implements Spirit {
     this._applyIntensity();
   }
 
+  /**
+   * Re-read an element after a fix, so the listener hears the change
+   * ("Add to cart, button" where it used to say "button").
+   * Returns true when the element was found and announced.
+   */
+  reread(el: Element): boolean {
+    if (!this._active || !this._doc) return false;
+    this._navigator.setNodes(buildReadingOrder(this._doc));
+    this._updateHud();
+    const i = this._navigator.indexOf(el);
+    if (i < 0) return false;
+    this._navigator.moveTo(i);
+    return true;
+  }
+
   exorcise(): void {
     this._navigator.detach();
     this._speech.cancel();

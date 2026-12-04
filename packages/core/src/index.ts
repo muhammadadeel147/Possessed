@@ -56,6 +56,22 @@ export type { Availability, LanguageModelApi, LanguageModelSession } from './ai/
 export { CloudProvider } from './ai/providers/cloud';
 export { HeuristicProvider, humaniseFilename } from './ai/providers/heuristic';
 export type { Fixer, FixResult, FixSource, FixerContext } from './fixers/types';
+
+// Exorcism and Grimoire
+export { Exorcism, planTasks } from './exorcism/orchestrator';
+export type {
+  ExorcismOptions, ExorcismSummary, ExorcismTask, ExorcismTaskInfo, FixRecord, IndirectRecord, CleansingPort, Impact,
+} from './exorcism/orchestrator';
+export type { EventMap } from './exorcism/events';
+export { banishSpirit, banishedMessage } from './exorcism/banish';
+export { Cleansing } from './host/cleansing';
+export { Toasts } from './host/toast';
+export { spiritsForRule } from './audit/spirit-coupling';
+export { buildGrimoire } from './grimoire/report';
+export type { Grimoire, GrimoireFix, GrimoireIndirect, GrimoireUnresolved, GrimoireStats } from './grimoire/report';
+export { exportMarkdown, htmlDiff } from './grimoire/export-markdown';
+export { exportJson, GRIMOIRE_SCHEMA } from './grimoire/export-json';
+export { ZERO_LEVEL_MESSAGE, DISCLAIMER, SOURCE_BADGE, levelSentence } from './grimoire/copy';
 export { fixContrast } from './color/adjust';
 export { relativeLuminance, contrastRatio, parseColour, resolveBackground, isLargeText } from './color/contrast-math';
 
@@ -74,8 +90,17 @@ import { Void } from './spirits/void/void';
 import type { PossessedHost } from './host/possessed-host';
 import { EventBus } from './exorcism/events';
 import { runAudit } from './audit/axe';
+import type { AuditResult } from './audit/axe';
 import { possessionLevel } from './audit/score';
 import { intensitiesFromAudit } from './audit/spirit-coupling';
+import { Exorcism } from './exorcism/orchestrator';
+import type { ExorcismSummary } from './exorcism/orchestrator';
+import { banishSpirit, banishedMessage } from './exorcism/banish';
+import { Cleansing } from './host/cleansing';
+import { Toasts } from './host/toast';
+import { buildGrimoire } from './grimoire/report';
+import type { Grimoire } from './grimoire/report';
+import type { FixerRegistry } from './fixers/registry';
 
 export interface PossessionOptions {
   calmMode?: boolean;
@@ -84,17 +109,45 @@ export interface PossessionOptions {
   autoAudit?: boolean;
 }
 
+export interface RitualOptions {
+  fixers: FixerRegistry;
+  /** Delay between fixes. Default 350 ms ("normal"); 0 for fast mode. */
+  pacingMs?: number;
+  batchSize?: number;
+  /** Scroll each element into view before its fix. Default true. */
+  follow?: boolean;
+  /** Re-read fixed elements in the Void when it is active. Default true. */
+  voidReread?: boolean;
+  signal?: AbortSignal;
+}
+
+export interface Ritual {
+  exorcism: Exorcism;
+  /** Run to the end (or until cancelled) and return the Grimoire. */
+  run(): Promise<{ summary: ExorcismSummary; grimoire: Grimoire }>;
+  /** Undo every fix, then re-audit. Returns the new Possession Level. */
+  undoAll(): Promise<number>;
+}
+
 export interface Possession {
   host: PossessedHost;
   spirits: SpiritRegistry;
   motion: MotionPolicy;
   events: EventBus;
   context: (signal: AbortSignal) => SpiritContext;
+  /** Most recent audit result, or null before the first audit. */
+  readonly lastAudit: AuditResult | null;
   /**
    * Run an audit and update spirit intensities.
    * Emits audit:start, audit:done, level:change, spirit:intensity / spirit:banished.
    */
   audit(): Promise<number>;
+  /**
+   * Prepare an exorcism with the cleansing effect, live spirit weakening,
+   * banish toasts and the Void re-reading each fix.
+   */
+  ritual(options: RitualOptions): Ritual;
+  toasts: Toasts;
   destroy(): void;
 }
 
@@ -123,10 +176,62 @@ export function createPossession(
   });
 
   let currentLevel = 0;
+  let lastAudit: AuditResult | null = null;
+  const toasts = new Toasts(host, doc, motion);
+  let cleansing: Cleansing | null = null;
+
+  function ritual(opts: RitualOptions): Ritual {
+    cleansing?.destroy();
+    cleansing = new Cleansing(host, doc, motion, { follow: opts.follow ?? true });
+    const exorcism = new Exorcism({
+      doc,
+      fixers: opts.fixers,
+      ...(lastAudit ? { initialAudit: lastAudit } : {}),
+      audit: async (d) => {
+        const result = await runAudit(d);
+        lastAudit = result;
+        return result;
+      },
+      ...(opts.pacingMs !== undefined ? { pacingMs: opts.pacingMs } : {}),
+      ...(opts.batchSize !== undefined ? { batchSize: opts.batchSize } : {}),
+      ...(opts.voidReread !== undefined ? { voidReread: opts.voidReread } : {}),
+      ...(opts.signal ? { signal: opts.signal } : {}),
+      events,
+      spirits: registry,
+      cleansing,
+      onBanish: async (id) => {
+        const spirit = registry.get(id);
+        if (spirit) toasts.show(banishedMessage(spirit.name));
+        await banishSpirit(registry, id, motion);
+      },
+    });
+    events.on('level:change', (e) => { currentLevel = e.level; });
+
+    return {
+      exorcism,
+      async run() {
+        const summary = await exorcism.run();
+        const grimoire = buildGrimoire({
+          url: doc.URL,
+          title: doc.title,
+          summary,
+          records: exorcism.fixes,
+          indirect: exorcism.indirect,
+          finalAudit: exorcism.latestAudit,
+        });
+        return { summary, grimoire };
+      },
+      async undoAll() {
+        await exorcism.undoAll();
+        return audit();
+      },
+    };
+  }
 
   async function audit(): Promise<number> {
     events.emit('audit:start', { type: 'audit:start' });
     const result = await runAudit(doc);
+    lastAudit = result;
     events.emit('audit:done', { type: 'audit:done', result });
 
     const level = possessionLevel(result.violations);
@@ -153,8 +258,13 @@ export function createPossession(
     motion,
     events,
     context,
+    get lastAudit() { return lastAudit; },
     audit,
+    ritual,
+    toasts,
     destroy() {
+      cleansing?.destroy();
+      toasts.destroy();
       registry.exorciseAll();
       motion.destroy();
       events.clear();
