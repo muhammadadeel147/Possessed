@@ -1,0 +1,798 @@
+{
+  "schema": "possessed-grimoire/1",
+  "url": "/haunted-hollow",
+  "title": "POSSESSED — Your website is haunted by the barriers you built.",
+  "startedAt": "2026-12-04T18:23:11.807Z",
+  "finishedAt": "2026-12-04T18:23:12.175Z",
+  "levelBefore": 99,
+  "levelAfter": 0,
+  "cancelled": false,
+  "fixes": [
+    {
+      "ruleId": "image-alt",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1"
+      ],
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+      "selector": "[data-hh-id=\"hero-image\"]",
+      "hhId": "hero-image",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Described: \"Six lit ivory pillar candles glowing in a dark room\". Prebaked answer reviewed for the demo store.",
+      "before": "<img src=\"/haunted-hollow/images/IMG_4821.jpg.svg\" data-hh-id=\"hero-image\">",
+      "after": "<img src=\"/haunted-hollow/images/IMG_4821.jpg.svg\" data-hh-id=\"hero-image\" alt=\"Six lit ivory pillar candles glowing in a dark room\">"
+    },
+    {
+      "ruleId": "image-alt",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1"
+      ],
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+      "selector": "[data-hh-id=\"decorative-divider\"]",
+      "hhId": "decorative-divider",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Marked decorative. Prebaked answer reviewed for the demo store.",
+      "before": "<img src=\"/haunted-hollow/images/IMG_4821.jpg.svg\" data-hh-id=\"decorative-divider\" style=\"width: 100%; height: 3px; object-fit: cover; opacity: 0.2;\">",
+      "after": "<img src=\"/haunted-hollow/images/IMG_4821.jpg.svg\" data-hh-id=\"decorative-divider\" style=\"width: 100%; height: 3px; object-fit: cover; opacity: 0.2;\" alt=\"\">"
+    },
+    {
+      "ruleId": "image-alt",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1"
+      ],
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+      "selector": "[data-hh-id=\"product-img-1\"]",
+      "hhId": "product-img-1",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Described: \"Black Amber Pillar Candle\". Prebaked answer reviewed for the demo store.",
+      "before": "<img src=\"/haunted-hollow/images/IMG_9154.jpg.svg\" data-hh-id=\"product-img-1\">",
+      "after": "<img src=\"/haunted-hollow/images/IMG_9154.jpg.svg\" data-hh-id=\"product-img-1\" alt=\"Black Amber Pillar Candle\">"
+    },
+    {
+      "ruleId": "image-alt",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1"
+      ],
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+      "selector": "[data-hh-id=\"product-img-2\"]",
+      "hhId": "product-img-2",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Described: \"Memento Mori Skull Planter\". Prebaked answer reviewed for the demo store.",
+      "before": "<img src=\"/haunted-hollow/images/IMG_7703.jpg.svg\" data-hh-id=\"product-img-2\">",
+      "after": "<img src=\"/haunted-hollow/images/IMG_7703.jpg.svg\" data-hh-id=\"product-img-2\" alt=\"Memento Mori Skull Planter\">"
+    },
+    {
+      "ruleId": "image-alt",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1"
+      ],
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+      "selector": "[data-hh-id=\"product-img-3\"]",
+      "hhId": "product-img-3",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Described: \"Midnight Elixir Potion Bottle\". Prebaked answer reviewed for the demo store.",
+      "before": "<img src=\"/haunted-hollow/images/DSC_0042.jpg.svg\" data-hh-id=\"product-img-3\">",
+      "after": "<img src=\"/haunted-hollow/images/DSC_0042.jpg.svg\" data-hh-id=\"product-img-3\" alt=\"Midnight Elixir Potion Bottle\">"
+    },
+    {
+      "ruleId": "image-alt",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1"
+      ],
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+      "selector": "[data-hh-id=\"product-img-4\"]",
+      "hhId": "product-img-4",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Described: \"Rider-Hollow Tarot Deck\". Prebaked answer reviewed for the demo store.",
+      "before": "<img src=\"/haunted-hollow/images/P1040892.jpg.svg\" data-hh-id=\"product-img-4\">",
+      "after": "<img src=\"/haunted-hollow/images/P1040892.jpg.svg\" data-hh-id=\"product-img-4\" alt=\"Rider-Hollow Tarot Deck\">"
+    },
+    {
+      "ruleId": "image-alt",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1"
+      ],
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+      "selector": "[data-hh-id=\"product-img-5\"]",
+      "hhId": "product-img-5",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Described: \"Raven Sentinels Bookends\". Prebaked answer reviewed for the demo store.",
+      "before": "<img src=\"/haunted-hollow/images/DSCF2201.jpg.svg\" data-hh-id=\"product-img-5\">",
+      "after": "<img src=\"/haunted-hollow/images/DSCF2201.jpg.svg\" data-hh-id=\"product-img-5\" alt=\"Raven Sentinels Bookends\">"
+    },
+    {
+      "ruleId": "image-alt",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1"
+      ],
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+      "selector": "[data-hh-id=\"product-img-6\"]",
+      "hhId": "product-img-6",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Described: \"Crystal Oracle Orb\". Prebaked answer reviewed for the demo store.",
+      "before": "<img src=\"/haunted-hollow/images/IMG_3317.jpg.svg\" data-hh-id=\"product-img-6\">",
+      "after": "<img src=\"/haunted-hollow/images/IMG_3317.jpg.svg\" data-hh-id=\"product-img-6\" alt=\"Crystal Oracle Orb\">"
+    },
+    {
+      "ruleId": "button-name",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2"
+      ],
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "selector": "[data-hh-id=\"search-btn\"]",
+      "hhId": "search-btn",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Named: \"Search the shop\". Prebaked answer reviewed for the demo store.",
+      "before": "<button class=\"hh-icon-btn\" data-hh-id=\"search-btn\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><line x1=\"16.5\" y1=\"16.5\" x2=\"22\" y2=\"22\"></line></svg></button>",
+      "after": "<button class=\"hh-icon-btn\" data-hh-id=\"search-btn\" aria-label=\"Search the shop\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><line x1=\"16.5\" y1=\"16.5\" x2=\"22\" y2=\"22\"></line></svg></button>"
+    },
+    {
+      "ruleId": "button-name",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2"
+      ],
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "selector": "[data-hh-id=\"cart-btn\"]",
+      "hhId": "cart-btn",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Named: \"Open basket\". Prebaked answer reviewed for the demo store.",
+      "before": "<button class=\"hh-icon-btn\" data-hh-id=\"cart-btn\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z\"></path><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"></line><path d=\"M16 10a4 4 0 01-8 0\"></path></svg></button>",
+      "after": "<button class=\"hh-icon-btn\" data-hh-id=\"cart-btn\" aria-label=\"Open basket\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z\"></path><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"></line><path d=\"M16 10a4 4 0 01-8 0\"></path></svg></button>"
+    },
+    {
+      "ruleId": "button-name",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2"
+      ],
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "selector": "[data-hh-id=\"wishlist-btn-1\"]",
+      "hhId": "wishlist-btn-1",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Named: \"Add Black Amber Candle to wishlist\". Prebaked answer reviewed for the demo store.",
+      "before": "<button class=\"hh-wishlist-btn\" data-hh-id=\"wishlist-btn-1\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>",
+      "after": "<button class=\"hh-wishlist-btn\" data-hh-id=\"wishlist-btn-1\" aria-label=\"Add Black Amber Candle to wishlist\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>"
+    },
+    {
+      "ruleId": "button-name",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2"
+      ],
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "selector": "[data-hh-id=\"wishlist-btn-2\"]",
+      "hhId": "wishlist-btn-2",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Named: \"Add Skull Planter to wishlist\". Prebaked answer reviewed for the demo store.",
+      "before": "<button class=\"hh-wishlist-btn\" data-hh-id=\"wishlist-btn-2\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>",
+      "after": "<button class=\"hh-wishlist-btn\" data-hh-id=\"wishlist-btn-2\" aria-label=\"Add Skull Planter to wishlist\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>"
+    },
+    {
+      "ruleId": "button-name",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2"
+      ],
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "selector": "[data-hh-id=\"wishlist-btn-3\"]",
+      "hhId": "wishlist-btn-3",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Named: \"Add Potion Bottle to wishlist\". Prebaked answer reviewed for the demo store.",
+      "before": "<button class=\"hh-wishlist-btn\" data-hh-id=\"wishlist-btn-3\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>",
+      "after": "<button class=\"hh-wishlist-btn\" data-hh-id=\"wishlist-btn-3\" aria-label=\"Add Potion Bottle to wishlist\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>"
+    },
+    {
+      "ruleId": "button-name",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2"
+      ],
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "selector": "button",
+      "source": "heuristic",
+      "needsReview": true,
+      "note": "Named: \"Add to wishlist\". Guessed from filenames, icons and nearby text. Needs a human.",
+      "before": "<button class=\"hh-wishlist-btn\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>",
+      "after": "<button class=\"hh-wishlist-btn\" aria-label=\"Add to wishlist\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>"
+    },
+    {
+      "ruleId": "button-name",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2"
+      ],
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "selector": "button",
+      "source": "heuristic",
+      "needsReview": true,
+      "note": "Named: \"Add to wishlist\". Guessed from filenames, icons and nearby text. Needs a human.",
+      "before": "<button class=\"hh-wishlist-btn\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>",
+      "after": "<button class=\"hh-wishlist-btn\" aria-label=\"Add to wishlist\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>"
+    },
+    {
+      "ruleId": "button-name",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2"
+      ],
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "selector": "button",
+      "source": "heuristic",
+      "needsReview": true,
+      "note": "Named: \"Add to wishlist\". Guessed from filenames, icons and nearby text. Needs a human.",
+      "before": "<button class=\"hh-wishlist-btn\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>",
+      "after": "<button class=\"hh-wishlist-btn\" aria-label=\"Add to wishlist\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"></path></svg></button>"
+    },
+    {
+      "ruleId": "link-name",
+      "impact": "serious",
+      "wcag": [
+        "2.4.4",
+        "4.1.2"
+      ],
+      "description": "Ensure links have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+      "selector": "[data-hh-id=\"social-twitter\"]",
+      "hhId": "social-twitter",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Named: \"Haunted Hollow on X\". Prebaked answer reviewed for the demo store.",
+      "before": "<a href=\"https://x.com\" data-hh-id=\"social-twitter\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L2.252 2.25H8.08l4.253 5.622L18.244 2.25zM17.1 19.77h1.833L7.084 4.126H5.117L17.1 19.77z\"></path></svg></a>",
+      "after": "<a href=\"https://x.com\" data-hh-id=\"social-twitter\" aria-label=\"Haunted Hollow on X\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L2.252 2.25H8.08l4.253 5.622L18.244 2.25zM17.1 19.77h1.833L7.084 4.126H5.117L17.1 19.77z\"></path></svg></a>"
+    },
+    {
+      "ruleId": "link-name",
+      "impact": "serious",
+      "wcag": [
+        "2.4.4",
+        "4.1.2"
+      ],
+      "description": "Ensure links have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+      "selector": "[data-hh-id=\"social-instagram\"]",
+      "hhId": "social-instagram",
+      "source": "prebaked",
+      "needsReview": true,
+      "note": "Named: \"Haunted Hollow on Instagram\". Prebaked answer reviewed for the demo store.",
+      "before": "<a href=\"https://instagram.com\" data-hh-id=\"social-instagram\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" ry=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"></circle></svg></a>",
+      "after": "<a href=\"https://instagram.com\" data-hh-id=\"social-instagram\" aria-label=\"Haunted Hollow on Instagram\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" ry=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"></circle></svg></a>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "h4.hh-section-title",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<h4 class=\"hh-section-title\" style=\"text-align: center;\">Featured Collection</h4>",
+      "after": "<h4 class=\"hh-section-title\" style=\"text-align: center; color: rgb(139, 109, 0) !important;\">Featured Collection</h4>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-desc",
+      "hhId": "body-copy-contrast",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-desc\" data-hh-id=\"body-copy-contrast\">Hand-poured soy wax. Notes of dark amber, sandalwood &amp; black oud.</p>",
+      "after": "<p class=\"hh-product-desc\" data-hh-id=\"body-copy-contrast\" style=\"color: rgb(107, 107, 107) !important;\">Hand-poured soy wax. Notes of dark amber, sandalwood &amp; black oud.</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-price",
+      "hhId": "price-contrast",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-price\" data-hh-id=\"price-contrast\">$34.00</p>",
+      "after": "<p class=\"hh-product-price\" data-hh-id=\"price-contrast\" style=\"color: rgb(133, 104, 0) !important;\">$34.00</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-desc",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-desc\">Hand-cast resin. Drainage hole included. Perfect for succulents.</p>",
+      "after": "<p class=\"hh-product-desc\" style=\"color: rgb(107, 107, 107) !important;\">Hand-cast resin. Drainage hole included. Perfect for succulents.</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-price",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-price\">$58.00</p>",
+      "after": "<p class=\"hh-product-price\" style=\"color: rgb(133, 104, 0) !important;\">$58.00</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-desc",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-desc\">Hand-blown glass. Violet salt &amp; elderflower bath soak inside.</p>",
+      "after": "<p class=\"hh-product-desc\" style=\"color: rgb(107, 107, 107) !important;\">Hand-blown glass. Violet salt &amp; elderflower bath soak inside.</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-price",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-price\">$22.00</p>",
+      "after": "<p class=\"hh-product-price\" style=\"color: rgb(133, 104, 0) !important;\">$22.00</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-desc",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-desc\">78 cards. Original gothic illustrations. Linen-finish stock.</p>",
+      "after": "<p class=\"hh-product-desc\" style=\"color: rgb(107, 107, 107) !important;\">78 cards. Original gothic illustrations. Linen-finish stock.</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-price",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-price\">$48.00</p>",
+      "after": "<p class=\"hh-product-price\" style=\"color: rgb(133, 104, 0) !important;\">$48.00</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-desc",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-desc\">Cast iron pair. Weighted non-slip base. Sold as a set of two.</p>",
+      "after": "<p class=\"hh-product-desc\" style=\"color: rgb(107, 107, 107) !important;\">Cast iron pair. Weighted non-slip base. Sold as a set of two.</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-price",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-price\">$95.00</p>",
+      "after": "<p class=\"hh-product-price\" style=\"color: rgb(133, 104, 0) !important;\">$95.00</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-desc",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-desc\">Borosilicate glass. 10cm diameter. Stand included.</p>",
+      "after": "<p class=\"hh-product-desc\" style=\"color: rgb(107, 107, 107) !important;\">Borosilicate glass. 10cm diameter. Stand included.</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p.hh-product-price",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p class=\"hh-product-price\">$120.00</p>",
+      "after": "<p class=\"hh-product-price\" style=\"color: rgb(133, 104, 0) !important;\">$120.00</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "h4.hh-section-title",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<h4 class=\"hh-section-title\" style=\"text-align: center; margin-bottom: 32px;\">From the Journal</h4>",
+      "after": "<h4 class=\"hh-section-title\" style=\"text-align: center; margin-bottom: 32px; color: rgb(138, 108, 0) !important;\">From the Journal</h4>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p style=\"color: rgb(170, 170, 170); font-size: 13px; line-height: 1.6; margin-bottom: 12px;\">How we source our wax and fragrance ingredients.</p>",
+      "after": "<p style=\"color: rgb(118, 118, 118) !important; font-size: 13px; line-height: 1.6; margin-bottom: 12px;\">How we source our wax and fragrance ingredients.</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p style=\"color: rgb(170, 170, 170); font-size: 13px; line-height: 1.6; margin-bottom: 12px;\">Keep your raven sentinels looking pristine.</p>",
+      "after": "<p style=\"color: rgb(118, 118, 118) !important; font-size: 13px; line-height: 1.6; margin-bottom: 12px;\">Keep your raven sentinels looking pristine.</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p style=\"color: rgb(170, 170, 170); font-size: 13px; line-height: 1.6; margin-bottom: 12px;\">A beginner's guide to the Rider-Hollow deck.</p>",
+      "after": "<p style=\"color: rgb(118, 118, 118) !important; font-size: 13px; line-height: 1.6; margin-bottom: 12px;\">A beginner's guide to the Rider-Hollow deck.</p>"
+    },
+    {
+      "ruleId": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "selector": "p",
+      "source": "rule",
+      "needsReview": false,
+      "before": "<p style=\"margin: 0px;\">© 2026 Haunted Hollow. All rights reserved.</p>",
+      "after": "<p style=\"margin: 0px; color: rgb(122, 122, 122) !important;\">© 2026 Haunted Hollow. All rights reserved.</p>"
+    },
+    {
+      "ruleId": "html-has-lang",
+      "impact": "serious",
+      "wcag": [
+        "3.1.1"
+      ],
+      "description": "Ensure every HTML document has a lang attribute",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+      "selector": "html",
+      "source": "rule",
+      "needsReview": true,
+      "note": "Language set to \"en\" by automated detection — verify this is correct.",
+      "before": "<html><head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>POSSESSED — Your website is haunted by the barriers you built.</title>\n    <meta name=\"description\" content=\"Possessed lets developers experience and exorcise the accessibility barriers on any web page.\">\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\">\n  <style type=\"text/css\" data-vite-dev-id=\"D:/Projects/Possessed/apps/web/src/styles/globals.css\">*, ::before, ::after {\n  --tw-border-spacing-x: 0;\n  --tw-border-spacing-y: 0;\n  --tw-translate-x: 0;\n  --tw-translate-y: 0;\n  --tw-rotate: 0;\n  --tw-skew-x: 0;\n  --tw-skew-y: 0;\n  --tw-scale-x: 1;\n  --tw-scale-y: 1;\n  --tw-pan-x:  ;\n  --tw-pan-y:  ;\n  --tw-pinch-zoom:  ;\n  --tw-scroll-snap-strictness: proximity;\n  --tw-gradient-from-position:  ;\n  --tw-gradient-via-position:  ;\n  --tw-gradient-to-position:  ;\n  --tw-ordinal:  ;\n  --tw-slashed-zero:  ;\n  --tw-numeric-figure:  ;\n  --tw-numeric-spacing:  ;\n  --tw-numeric-fraction:  ;\n  --tw-ring-inset:  ;\n  --tw-ring-offset-width: 0px;\n  --tw-ring-offset-color: #fff;\n  --tw-ring-color: rgb(124 255 178 / 0.5);\n  --tw-ring-offset-shadow: 0 0 #0000;\n  --tw-ring-shadow: 0 0 #0000;\n  --tw-shadow: 0 0 #0000;\n  --tw-shadow-colored: 0 0 #0000;\n  --tw-blur:  ;\n  --tw-brightness:  ;\n  --tw-contrast:  ;\n  --tw-grayscale:  ;\n  --tw-hue-rotate:  ;\n  --tw-invert:  ;\n  --tw-saturate:  ;\n  --tw-sepia:  ;\n  --tw-drop-shadow:  ;\n  --tw-backdrop-blur:  ;\n  --tw-backdrop-brightness:  ;\n  --tw-backdrop-contrast:  ;\n  --tw-backdrop-grayscale:  ;\n  --tw-backdrop-hue-rotate:  ;\n  --tw-backdrop-invert:  ;\n  --tw-backdrop-opacity:  ;\n  --tw-backdrop-saturate:  ;\n  --tw-backdrop-sepia:  ;\n  --tw-contain-size:  ;",
+      "after": "<html lang=\"en\"><head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>POSSESSED — Your website is haunted by the barriers you built.</title>\n    <meta name=\"description\" content=\"Possessed lets developers experience and exorcise the accessibility barriers on any web page.\">\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\">\n  <style type=\"text/css\" data-vite-dev-id=\"D:/Projects/Possessed/apps/web/src/styles/globals.css\">*, ::before, ::after {\n  --tw-border-spacing-x: 0;\n  --tw-border-spacing-y: 0;\n  --tw-translate-x: 0;\n  --tw-translate-y: 0;\n  --tw-rotate: 0;\n  --tw-skew-x: 0;\n  --tw-skew-y: 0;\n  --tw-scale-x: 1;\n  --tw-scale-y: 1;\n  --tw-pan-x:  ;\n  --tw-pan-y:  ;\n  --tw-pinch-zoom:  ;\n  --tw-scroll-snap-strictness: proximity;\n  --tw-gradient-from-position:  ;\n  --tw-gradient-via-position:  ;\n  --tw-gradient-to-position:  ;\n  --tw-ordinal:  ;\n  --tw-slashed-zero:  ;\n  --tw-numeric-figure:  ;\n  --tw-numeric-spacing:  ;\n  --tw-numeric-fraction:  ;\n  --tw-ring-inset:  ;\n  --tw-ring-offset-width: 0px;\n  --tw-ring-offset-color: #fff;\n  --tw-ring-color: rgb(124 255 178 / 0.5);\n  --tw-ring-offset-shadow: 0 0 #0000;\n  --tw-ring-shadow: 0 0 #0000;\n  --tw-shadow: 0 0 #0000;\n  --tw-shadow-colored: 0 0 #0000;\n  --tw-blur:  ;\n  --tw-brightness:  ;\n  --tw-contrast:  ;\n  --tw-grayscale:  ;\n  --tw-hue-rotate:  ;\n  --tw-invert:  ;\n  --tw-saturate:  ;\n  --tw-sepia:  ;\n  --tw-drop-shadow:  ;\n  --tw-backdrop-blur:  ;\n  --tw-backdrop-brightness:  ;\n  --tw-backdrop-contrast:  ;\n  --tw-backdrop-grayscale:  ;\n  --tw-backdrop-hue-rotate:  ;\n  --tw-backdrop-invert:  ;\n  --tw-backdrop-opacity:  ;\n  --tw-backdrop-saturate:  ;\n  --tw-backdrop-sepia:  ;\n  --tw-contai"
+    },
+    {
+      "ruleId": "fake-button",
+      "impact": "serious",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "description": "Clickable element cannot be reached or used with a keyboard",
+      "helpUrl": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+      "selector": "div",
+      "hhId": "fake-button",
+      "source": "rule",
+      "needsReview": true,
+      "note": "A clickable element was given button semantics. Prefer a native <button>.",
+      "before": "<div class=\"hh-fake-cta\" data-hh-id=\"fake-button\" style=\"margin-top: 24px;\">Shop the Collection</div>",
+      "after": "<div class=\"hh-fake-cta\" data-hh-id=\"fake-button\" style=\"margin-top: 24px;\" role=\"button\" tabindex=\"0\">Shop the Collection</div>"
+    }
+  ],
+  "alsoCleansed": [
+    {
+      "ruleId": "link-name",
+      "impact": "serious",
+      "selector": "a[data-hh-id=\"product-link-1\"]",
+      "hhId": "product-link-1",
+      "reason": "Named by the new alt text of the image inside it."
+    },
+    {
+      "ruleId": "link-name",
+      "impact": "serious",
+      "selector": "a[data-hh-id=\"product-link-2\"]",
+      "hhId": "product-link-2",
+      "reason": "Named by the new alt text of the image inside it."
+    },
+    {
+      "ruleId": "link-name",
+      "impact": "serious",
+      "selector": "a[data-hh-id=\"product-link-3\"]",
+      "hhId": "product-link-3",
+      "reason": "Named by the new alt text of the image inside it."
+    },
+    {
+      "ruleId": "link-name",
+      "impact": "serious",
+      "selector": "a[data-hh-id=\"product-link-4\"]",
+      "hhId": "product-link-4",
+      "reason": "Named by the new alt text of the image inside it."
+    },
+    {
+      "ruleId": "link-name",
+      "impact": "serious",
+      "selector": "a[data-hh-id=\"product-link-5\"]",
+      "hhId": "product-link-5",
+      "reason": "Named by the new alt text of the image inside it."
+    },
+    {
+      "ruleId": "link-name",
+      "impact": "serious",
+      "selector": "a[data-hh-id=\"product-link-6\"]",
+      "hhId": "product-link-6",
+      "reason": "Named by the new alt text of the image inside it."
+    }
+  ],
+  "unresolved": [
+    {
+      "ruleId": "heading-order",
+      "impact": "moderate",
+      "description": "Ensure the order of headings is semantically correct",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+      "wcag": [],
+      "lesserHaunting": true,
+      "nodes": [
+        {
+          "selector": ".hh-products > h4",
+          "html": "<h4 class=\"hh-section-title\" style=\"text-align: center; color: rgb(139, 109, 0) !important;\">Featured Collection</h4>"
+        },
+        {
+          "selector": "div > h4",
+          "html": "<h4 class=\"hh-section-title\" style=\"text-align: center; margin-bottom: 32px; color: rgb(138, 108, 0) !important;\">From the Journal</h4>"
+        }
+      ]
+    },
+    {
+      "ruleId": "landmark-no-duplicate-banner",
+      "impact": "moderate",
+      "description": "Ensure the document has at most one banner landmark",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-banner?application=axeAPI",
+      "wcag": [],
+      "lesserHaunting": true,
+      "nodes": [
+        {
+          "selector": "div[role=\"banner\"]",
+          "html": "<div role=\"banner\" style=\"background: rgb(26, 18, 9); color: rgb(236, 230, 217); text-align: center; padding: 10px 16px; font-size: 13px; line-height: 1.5; border-bottom: 1px solid rgb(61, 46, 26);\">"
+        }
+      ]
+    },
+    {
+      "ruleId": "landmark-one-main",
+      "impact": "moderate",
+      "description": "Ensure the document has a main landmark",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+      "wcag": [],
+      "lesserHaunting": true,
+      "nodes": [
+        {
+          "selector": "html",
+          "html": "<html lang=\"en\">"
+        }
+      ]
+    },
+    {
+      "ruleId": "landmark-unique",
+      "impact": "moderate",
+      "description": "Ensure landmarks are unique",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=axeAPI",
+      "wcag": [],
+      "lesserHaunting": true,
+      "nodes": [
+        {
+          "selector": "div[role=\"banner\"]",
+          "html": "<div role=\"banner\" style=\"background: rgb(26, 18, 9); color: rgb(236, 230, 217); text-align: center; padding: 10px 16px; font-size: 13px; line-height: 1.5; border-bottom: 1px solid rgb(61, 46, 26);\">"
+        }
+      ]
+    },
+    {
+      "ruleId": "region",
+      "impact": "moderate",
+      "description": "Ensure all page content is contained by landmarks",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+      "wcag": [],
+      "lesserHaunting": true,
+      "nodes": [
+        {
+          "selector": "img[data-hh-id=\"hero-image\"]",
+          "html": "<img src=\"/haunted-hollow/images/IMG_4821.jpg.svg\" data-hh-id=\"hero-image\" alt=\"Six lit ivory pillar candles glowing in a dark room\">"
+        },
+        {
+          "selector": "h1",
+          "html": "<h1>Curiosities &amp; Candles</h1>"
+        },
+        {
+          "selector": ".hh-hero-content > p",
+          "html": "<p style=\"color: rgb(204, 204, 204); max-width: 480px; line-height: 1.7; font-size: 16px;\">Beautifully crafted objects for the thoughtfully haunted home.</p>"
+        },
+        {
+          "selector": ".hh-products > h4",
+          "html": "<h4 class=\"hh-section-title\" style=\"text-align: center; color: rgb(139, 109, 0) !important;\">Featured Collection</h4>"
+        },
+        {
+          "selector": "a[data-hh-id=\"product-link-1\"]",
+          "html": "<a class=\"hh-product-img-link\" data-hh-id=\"product-link-1\" href=\"/haunted-hollow/p/black-amber-pillar-candle\"><img src=\"/haunted-hollow/images/IMG_9154.jpg.svg\" data-hh-id=\"product-img-1\" alt=\"Black Amber Pillar Candle\"></a>"
+        },
+        {
+          "selector": ".hh-product-card:nth-child(1) > .hh-product-info",
+          "html": "<div class=\"hh-product-info\">"
+        },
+        {
+          "selector": "a[data-hh-id=\"product-link-2\"]",
+          "html": "<a class=\"hh-product-img-link\" data-hh-id=\"product-link-2\" href=\"/haunted-hollow/p/momento-mori-skull-planter\"><img src=\"/haunted-hollow/images/IMG_7703.jpg.svg\" data-hh-id=\"product-img-2\" alt=\"Memento Mori Skull Planter\"></a>"
+        },
+        {
+          "selector": ".hh-product-card:nth-child(2) > .hh-product-info",
+          "html": "<div class=\"hh-product-info\">"
+        },
+        {
+          "selector": "a[data-hh-id=\"product-link-3\"]",
+          "html": "<a class=\"hh-product-img-link\" data-hh-id=\"product-link-3\" href=\"/haunted-hollow/p/midnight-elixir-potion-bottle\"><img src=\"/haunted-hollow/images/DSC_0042.jpg.svg\" data-hh-id=\"product-img-3\" alt=\"Midnight Elixir Potion Bottle\"></a>"
+        },
+        {
+          "selector": ".hh-product-card:nth-child(3) > .hh-product-info",
+          "html": "<div class=\"hh-product-info\">"
+        },
+        {
+          "selector": "a[data-hh-id=\"product-link-4\"]",
+          "html": "<a class=\"hh-product-img-link\" data-hh-id=\"product-link-4\" href=\"/haunted-hollow/p/rider-hollow-tarot-deck\"><img src=\"/haunted-hollow/images/P1040892.jpg.svg\" data-hh-id=\"product-img-4\" alt=\"Rider-Hollow Tarot Deck\"></a>"
+        },
+        {
+          "selector": ".hh-product-card:nth-child(4) > .hh-product-info",
+          "html": "<div class=\"hh-product-info\">"
+        },
+        {
+          "selector": "a[data-hh-id=\"product-link-5\"]",
+          "html": "<a class=\"hh-product-img-link\" data-hh-id=\"product-link-5\" href=\"/haunted-hollow/p/raven-sentinels-bookends\"><img src=\"/haunted-hollow/images/DSCF2201.jpg.svg\" data-hh-id=\"product-img-5\" alt=\"Raven Sentinels Bookends\"></a>"
+        },
+        {
+          "selector": ".hh-product-card:nth-child(5) > .hh-product-info",
+          "html": "<div class=\"hh-product-info\">"
+        },
+        {
+          "selector": "a[data-hh-id=\"product-link-6\"]",
+          "html": "<a class=\"hh-product-img-link\" data-hh-id=\"product-link-6\" href=\"/haunted-hollow/p/crystal-oracle-orb\"><img src=\"/haunted-hollow/images/IMG_3317.jpg.svg\" data-hh-id=\"product-img-6\" alt=\"Crystal Oracle Orb\"></a>"
+        },
+        {
+          "selector": ".hh-product-card:nth-child(6) > .hh-product-info",
+          "html": "<div class=\"hh-product-info\"><p class=\"hh-product-name\">Crystal Oracle Orb</p><p class=\"hh-product-desc\" style=\"color: rgb(107, 107, 107) !important;\">Borosilicate glass. 10cm diameter. Stand included.</p><p class=\"hh-product-price\" style=\"color: rgb(133, 104, 0) !important;\">$120.00</p></div>"
+        },
+        {
+          "selector": "h2",
+          "html": "<h2>Join the Séance</h2>"
+        },
+        {
+          "selector": ".hh-newsletter > p",
+          "html": "<p>Be first to hear about new arrivals and exclusive rituals.</p>"
+        },
+        {
+          "selector": "input",
+          "html": "<input type=\"email\" class=\"hh-newsletter-input\" placeholder=\"Your email address\" data-hh-id=\"newsletter-input\">"
+        },
+        {
+          "selector": "section:nth-child(4)",
+          "html": "<section style=\"background: rgb(249, 245, 239); padding: 60px 24px;\">"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "fixes": 38,
+    "needsReview": 20,
+    "bySource": {
+      "rule": 20,
+      "prebaked": 15,
+      "on-device": 0,
+      "cloud": 0,
+      "heuristic": 3
+    },
+    "byImpact": {
+      "critical": 16,
+      "serious": 22,
+      "moderate": 0,
+      "minor": 0
+    }
+  }
+}

@@ -1,0 +1,230 @@
+/* /seance — store on the left (top on narrow screens), console on the right. */
+.ss-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--void);
+  color: var(--bone);
+}
+
+.ss-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--tomb);
+}
+
+.ss-wordmark {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--bone);
+  text-decoration: none;
+}
+
+.ss-wordmark:hover {
+  color: var(--ectoplasm);
+}
+
+.ss-bar-note {
+  margin: 0;
+  flex: 1;
+  color: var(--fog);
+  font-size: 14px;
+}
+
+.ss-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+}
+
+.ss-stage {
+  min-height: 0;
+  background: #fff;
+}
+
+.ss-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ss-console {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--tomb);
+  background: var(--void);
+}
+
+.ss-console-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ss-console > .ss-tour {
+  flex: none;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+.ss-console .sc {
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .ss-page {
+    height: auto;
+    min-height: 100vh;
+  }
+  .ss-main {
+    grid-template-columns: 1fr;
+  }
+  .ss-stage {
+    height: 60vh;
+  }
+  .ss-console-scroll {
+    overflow: visible;
+  }
+  .ss-console {
+    border-left: 0;
+    border-top: 1px solid var(--tomb);
+  }
+}
+
+/* Tour */
+.ss-tour {
+  margin: 12px 16px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(124, 255, 178, 0.55);
+  border-radius: 12px;
+  background: var(--crypt);
+  box-shadow: 0 0 24px rgba(124, 255, 178, 0.12);
+}
+
+.ss-tour p {
+  margin: 0 0 12px;
+}
+
+.ss-tour-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.ss-tour-count {
+  margin: 0 !important;
+  color: var(--fog);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ss-tour-title {
+  margin: 0 0 8px;
+  font-family: 'IM Fell English SC', serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.ss-tour-title:focus {
+  outline: none;
+}
+
+.ss-tour-title:focus-visible {
+  outline: 2px solid var(--ectoplasm);
+  outline-offset: 3px;
+}
+
+.ss-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ss-muted {
+  color: var(--fog);
+}
+
+.ss-error {
+  color: #ff6b81;
+}
+
+.ss-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #3a3548;
+  border-radius: 8px;
+  background: var(--tomb);
+  color: var(--bone);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.ss-button:hover:not(:disabled) {
+  border-color: var(--ectoplasm);
+}
+
+.ss-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ss-button-primary {
+  border: 2px solid var(--ectoplasm);
+  background: transparent;
+  color: var(--ectoplasm);
+  font-weight: 600;
+}
+
+.ss-link-button {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--spectre);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ss-link-button:hover {
+  color: var(--bone);
+}
+
+/* Coach mark: decorative ring around the console element the step talks about. */
+.ss-coach {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  border: 2px solid var(--ectoplasm);
+  border-radius: 14px;
+  box-shadow: 0 0 0 4px rgba(124, 255, 178, 0.25);
+  pointer-events: none;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), width 300ms, height 300ms;
+  animation: ss-coach-drift 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes ss-coach-drift {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-coach {
+    transition: none;
+    animation: none;
+  }
+}

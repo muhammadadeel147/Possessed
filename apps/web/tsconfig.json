@@ -4,9 +4,10 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
-      "@possessed/core": ["../../packages/core/src/index.ts"]
+      "@possessed/core": ["../../packages/core/src/index.ts"],
+      "@possessed/console": ["../../packages/console/src/index.ts"]
     }
   },
-  "include": ["src/**/*", "server/**/*", "../../packages/core/src/**/*"],
+  "include": ["src/**/*", "server/**/*", "../../packages/core/src/**/*", "../../packages/console/src/**/*", "bookmarklet/**/*"],
   "exclude": ["dist", "node_modules", "vite.config.ts", "api"]
 }

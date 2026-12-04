@@ -17,7 +17,9 @@
     "typecheck": "pnpm -r typecheck",
     "format": "prettier --write .",
     "build:api": "tsx scripts/build-api.ts",
-    "prebake": "tsx scripts/generate-prebaked.ts"
+    "prebake": "tsx scripts/generate-prebaked.ts",
+    "demo:grimoire": "tsx scripts/capture-demo-grimoire.ts",
+    "og": "tsx scripts/make-og.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

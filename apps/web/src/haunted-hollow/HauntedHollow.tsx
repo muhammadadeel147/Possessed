@@ -7,6 +7,7 @@ import { HHHome } from './pages/HHHome';
 import { HHProduct } from './pages/HHProduct';
 import { HHCheckout } from './pages/HHCheckout';
 import './haunted-hollow.css';
+import { findSeanceHost } from '../seance/bridge';
 
 /**
  * Haunted Hollow — intentionally inaccessible demo store.
@@ -50,6 +51,22 @@ export function HauntedHollow() {
       cancelled = true;
       unmountPanel?.();
       delete (window as unknown as { __possessed?: unknown }).__possessed;
+    };
+  }, []);
+
+  // Inside the /seance iframe: hand a SeanceController to the parent's console.
+  // Loaded lazily, so the standalone store carries no Possessed code.
+  useEffect(() => {
+    const host = findSeanceHost(window);
+    if (!host) return;
+    let cancelled = false;
+    let stop: (() => void) | null = null;
+    void import('../seance/guest').then(({ startGuest }) => {
+      if (!cancelled) stop = startGuest(host);
+    });
+    return () => {
+      cancelled = true;
+      stop?.();
     };
   }, []);
 
