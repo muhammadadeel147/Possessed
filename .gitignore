@@ -13,3 +13,4 @@ scripts/output/
 dist-e2e/
 possessed-extension.zip
 apps/web/public/bookmarklet.js
+video-out/
