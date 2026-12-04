@@ -1,0 +1,59 @@
+﻿# Implementation Plan
+- [x] 1. Set up routing and code splitting
+  - `apps/web/src/App.tsx`: eager landing, lazy Haunted Hollow, SÃ©ance, Grimoire and not-found routes; dev-only `/dev/spirits`.
+  - `apps/web/src/site/NotFound.tsx`.
+  - _Requirements: 8.3, 8.4_
+- [x] 2. Build the hero Void demo
+  - `landing/HeroVoid.tsx`: black panel, press-to-play speech, captions, tagline reveal, "Hear it after the exorcism"; no autoplay.
+  - Test in `apps/web/src/landing/landing.test.ts` and the hero case in `tests/e2e/web-app.test.ts`.
+  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7_
+- [x] 3. Build the landing sections
+  - `landing/Landing.tsx`: header, CTAs, Exorcism steps, grimoire excerpt, AI tiers, bookmarklet, Built with Kiro, ethics, footer with W3C WAI links.
+  - `site/SourceTag.tsx` for source badges.
+  - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7_
+- [x] 4. Build the spirit cards
+  - `landing/SpiritCards.tsx` with six notes and live previews; static under reduced motion (`use-reduced-motion.ts`).
+  - _Requirements: 3.1, 3.2, 3.3, 3.4_
+- [x] 5. Record the sample Grimoire
+  - `scripts/capture-demo-grimoire.ts` (`pnpm demo:grimoire`) writes `public/grimoire/demo.json` and `landing/grimoire-excerpt.ts` from a real exorcism.
+  - _Requirements: 2.3, 6.1_
+- [x] 6. Build the Grimoire page
+  - `grimoire/GrimoirePage.tsx`: fix list, impact and source tags, expandable diffs, Markdown/JSON download, missing and error states.
+  - _Requirements: 6.1, 6.2, 6.3, 6.4_
+- [x] 7. Wire the in-browser SÃ©ance
+  - `seance/bridge.ts`, `guest.ts`, `iframe-backend.ts`, `SeancePage.tsx`; the controller lives in the iframe and attaches to the parent console.
+  - Tests in `apps/web/src/seance/seance.test.ts`.
+  - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7_
+- [x] 8. Build the ritual tour
+  - `seance/tour-steps.ts`, `RitualTour.tsx`, `CoachMark.tsx`, `seance.css`; five steps, focus management, calm-mode start.
+  - E2E: the tour test in `tests/e2e/web-app.test.ts`.
+  - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6_
+- [x] 9. Build the bookmarklet
+  - `apps/web/bookmarklet/main.ts` (shadow-DOM panel), esbuild plugin in `apps/web/vite.config.ts`, `landing/Bookmarklet.tsx` (drag link plus copy button).
+  - Tests: `landing.test.ts` (bookmarklet code) and the bundle test in `tests/e2e/web-app.test.ts`.
+  - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
+- [x] 10. Add share metadata
+  - `index.html` meta and Open Graph tags with `%SITE_URL%`, `site/meta.ts`, `site/site-url.ts`.
+  - `scripts/make-og.ts` (`pnpm og`) renders `public/og.png`, committed.
+  - _Requirements: 8.1, 8.2_
+- [x] 11. Configure the Vercel deploy
+  - `apps/web/vercel.json` rewrites for `/api/*` and the SPA fallback; the dev `/api` plugin in `vite.config.ts`.
+  - Deployed to Vercel (per the build log).
+  - _Requirements: 8.3_
+- [x] 12. Self-exorcism and performance checks
+  - Axe audits of `/`, the `/seance` console and `/grimoire/demo` in `tests/e2e/web-app.test.ts` (0 serious/critical).
+  - Local Lighthouse on the production build: LCP 2.1 s, TBT 0, CLS 0, performance about 99, no failing accessibility audits.
+  - _Requirements: 8.4, 8.5_
+- [ ] 13. Check the live public URL in a fresh incognito window (not done)
+  - The owner deploys manually; the judge tour on the deployed site has not been timed.
+  - _Requirements: 8.6_
+- [ ] 14. Add the deployed URL to the README (not done)
+  - `README.md` has no live URL yet.
+- [ ] 15. Make the hero run the real Void on a mini store card (not done)
+  - The hero uses its own captioned reading, not the Void spirit.
+  - _Requirements: 1.3_
+- [ ] 16. Run the web e2e tests and Lighthouse in CI (not done)
+  - `.github/workflows/ci.yml` runs lint, typecheck, unit tests and build only.
+  - _Requirements: 8.5_
+- [ ] 17. Replace the placeholder test in `apps/web/src/app.test.ts` (not done)
+  - It only asserts that true is true, so it tests nothing about the app.

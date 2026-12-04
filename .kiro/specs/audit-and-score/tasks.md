@@ -1,0 +1,54 @@
+# Implementation Plan
+
+- [x] 1. Normalised audit runner
+  - `packages/core/src/audit/axe.ts`: `Violation`, `AuditResult`, `AuditOptions`, `runAudit`, WCAG criteria extraction, impact normalisation.
+  - _Requirements: 1.1, 1.2, 1.3, 1.4_
+- [x] 2. WCAG pass plus best-practice pass
+  - Two passes marked `lesserHaunting` false and true, with `<possessed-root>` excluded.
+  - _Requirements: 2.1, 2.2, 2.4_
+- [x] 3. Fix element references and run the passes in sequence
+  - The e2e run showed the audit returned no element references, so `elementRef: true` was added.
+  - It also showed two axe scans ran at once, which axe forbids, so the passes are now awaited one after the other.
+  - _Requirements: 1.5, 2.3_
+- [x] 4. Scoping and cancellation
+  - `options.scope` includes one element; `options.signal` rejects with `AbortError`.
+  - _Requirements: 3.1, 3.2_
+- [x] 5. Possession Level
+  - `packages/core/src/audit/score.ts`: `possessionLevel` with weights, 15-node cap and the exponential curve; best-practice violations ignored.
+  - _Requirements: 4.1, 4.2, 4.3, 4.6_
+- [x] 6. Score breakdown
+  - `breakdown()` returns by-impact and by-spirit sums.
+  - _Requirements: 5.1, 5.2_
+- [x] 7. Spirit coupling
+  - `packages/core/src/audit/spirit-coupling.ts`: `intensitiesFromAudit`, `spiritsForRule`, prefix matching, banished at 0.
+  - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
+- [x] 8. Typed event bus
+  - `packages/core/src/exorcism/events.ts`: `EventBus`, `EventMap`, all event interfaces, listener errors contained.
+  - _Requirements: 7.1, 7.2, 7.3_
+- [x] 9. `Possession.audit()`
+  - `packages/core/src/index.ts`: emits the audit, level and per-spirit events; the exorcism re-audit weakens and banishes spirits.
+  - _Requirements: 7.4, 7.5_
+- [x] 10. Property tests for the score
+  - `packages/core/src/audit/score.prop.test.ts`: range, empty, monotonic add, monotonic remove, order invariance; unit checks.
+  - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6_
+- [x] 11. Property tests for coupling
+  - `packages/core/src/audit/spirit-coupling.prop.test.ts`: range, six keys, banished spirits.
+  - _Requirements: 6.1, 6.2, 6.4_
+- [x] 12. Playground meter
+  - `apps/web/src/dev/SpiritsPlayground.tsx`: "Summon Audit" button and a possession level meter (no per-rule audit summary).
+  - _Requirements: 7.4_
+- [x] 13. E2E on Haunted Hollow
+  - `tests/e2e/haunted-hollow.test.ts` (at least 35 violation nodes) and `tests/e2e/exorcism.test.ts` (level above 50 before, below 25 after).
+  - _Requirements: 4.1, 7.4_
+- [ ] 14. Auto mode in `createPossession` (not done)
+  - `autoAudit` is declared and unused; `audit()` does not set spirit intensities.
+  - _Requirements: 6.3, 7.4_
+- [ ] 15. Smooth 600 ms intensity transition on re-audit (not done)
+  - Only the banish fade exists (`packages/core/src/exorcism/banish.ts`).
+  - _Requirements: 7.5_
+- [ ] 16. Playwright score thresholds (not done)
+  - A test asserting Haunted Hollow at 70% or more, and a clean fixture page at 0â€“5%.
+  - _Requirements: 4.1_
+- [ ] 17. Unit test for `runAudit` (not done)
+  - No `axe.test.ts` exists.
+  - _Requirements: 1.1, 3.2_

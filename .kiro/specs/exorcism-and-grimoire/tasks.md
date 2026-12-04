@@ -1,0 +1,66 @@
+﻿# Implementation Plan
+
+- [x] 1. Define the typed event bus
+  - `packages/core/src/exorcism/events.ts`: `EventBus`, `EventMap`, eleven event types; listener errors are caught.
+  - _Requirements: 2.1_
+- [x] 2. Plan and order the tasks
+  - `planTasks` in `packages/core/src/exorcism/orchestrator.ts`: impact, Void-first, images before links, report-only excluded, fake buttons added.
+  - Test: "orders by impact, Void rules first, images before links..." in `orchestrator.test.ts`.
+  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
+- [x] 3. Implement the `Exorcism` run loop
+  - Sequential fixes, `pacingMs` (350 default, 0 in tests), failures recorded, `run()` memoised, summary.
+  - Tests in `orchestrator.test.ts`: event order, failures, `run()` twice, initial audit reuse.
+  - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.7_
+- [x] 4. Add pause, resume and cancel
+  - `pause`, `resume`, `cancel`, `signal` option; an already-aborted check in `sleep()`.
+  - Tests: pause and resume, cancel mid-run, cancel during a pacing delay (the test that caught the abort-listener bug).
+  - _Requirements: 3.1, 3.2, 3.3_
+- [x] 5. Add `undoAll` and the undo property test
+  - Reverse-order undo; cancels a running ritual first.
+  - `orchestrator.prop.test.ts`: random DOMs, overlapping writers, failing fixers, random cancel point.
+  - Rule "change or add attributes, never remove one" written in `packages/core/src/fixers/types.ts`.
+  - _Requirements: 3.4, 3.6, 3.7_
+- [x] 6. Re-audit per batch and weaken spirits
+  - `batchSize` 5, `level:change`, `weakenSpirits` (only falls), `spirit:banished` once, non-blocking `onBanish`.
+  - Tests: "weakens active spirits ... banishes them at zero", "leaves inactive spirits alone".
+  - _Requirements: 4.1, 4.2, 4.3, 4.4_
+- [x] 7. Skip links named by their image
+  - `skipReason` records an `IndirectRecord`; the Grimoire lists it under "Also cleansed".
+  - Test: "skips a link whose image was given alt text by an earlier fix, and records why".
+  - _Requirements: 2.5, 2.6_
+- [x] 8. Re-read fixed elements in the Void
+  - `voidReread` option (default true) calls `Void.reread(el)` when the Void is active.
+  - Test: "asks an active Void to re-read each fixed element".
+  - _Requirements: 4.5_
+- [x] 9. Build the cleansing effect
+  - `packages/core/src/host/cleansing.ts`: outline overlay, up to 40 particles over 900 ms, 600 ms static outline under reduced motion, follow-scroll.
+  - Tests in `packages/core/src/host/cleansing.test.ts` and the orchestrator test "plays the cleansing effect around each fix without touching the element".
+  - _Requirements: 5.1, 5.2, 5.3, 5.4_
+- [ ] 9.1 Test particle count and flash rate in a real browser (not done)
+  - Canvas is unavailable in the unit environment; only the outline path is tested. No test counts particles or checks the 3 Hz limit.
+  - _Requirements: 5.2_
+- [x] 10. Build toasts and the banish moment
+  - `host/toast.ts` (`Toasts`), `exorcism/banish.ts` (`banishSpirit`, `banishedMessage`), wired in `createPossession().ritual()`.
+  - Tests in `host/cleansing.test.ts`: toast limits, polite region, hover pause, fade to zero, instant under reduced motion.
+  - _Requirements: 5.5, 5.6_
+- [ ] 10.1 Test the full "<spirit> has been banished" toast through `ritual()` (not done)
+  - The orchestrator test checks `onBanish`; no test asserts the toast text produced by `ritual()`.
+  - _Requirements: 5.5_
+- [x] 11. Build the Grimoire report
+  - `packages/core/src/grimoire/report.ts`: `buildGrimoire`, stats by source and impact, unresolved ordering, `alsoCleansed`.
+  - Test: "counts by source and impact and puts WCAG failures before lesser hauntings".
+  - _Requirements: 6.1, 6.2, 6.3, 6.4_
+- [x] 12. Write the Markdown and JSON exports
+  - `export-markdown.ts`: summary table, per-fix diff (`createTwoFilesPatch`, trimmed to changed attributes), safe fences, disclaimer last.
+  - `export-json.ts`: `possessed-grimoire/1`. `copy.ts`: zero-level message, disclaimer, source badges.
+  - Tests in `grimoire/grimoire.test.ts`, including the fence property and the "never fully accessible" check.
+  - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7_
+- [x] 13. Wire `ritual()` into `createPossession`
+  - `packages/core/src/index.ts`: `RitualOptions`, `Ritual`, `run()` returning `{ summary, grimoire }`, `undoAll()` with a re-audit.
+  - _Requirements: 3.5, 5.5, 6.1_
+- [x] 14. Verify on Haunted Hollow
+  - `tests/e2e/exorcism.test.ts`: at least 85% fewer serious and critical nodes, level below 25%, prebaked fixes over 10, planted bugs listed, disclaimer last. Measured: 43 â†’ 0 nodes, 99% â†’ 0%.
+  - _Requirements: 8.1, 8.2, 8.3_
+- [ ] 15. List the undetectable planted bug `click-here-link` in the Grimoire (not done)
+  - axe cannot detect it, so the e2e test excludes it (`NOT_DETECTABLE`); it stays in `apps/web/src/haunted-hollow/planted-bugs.json`.
+  - _Requirements: 8.3_

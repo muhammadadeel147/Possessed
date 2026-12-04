@@ -1,0 +1,70 @@
+﻿# Implementation Plan
+
+- [x] 1. Define the AI types and the shared prompts
+  - `packages/core/src/ai/types.ts`: `AiProvider`, `AiAnswer`, `ImageRequest`, `ElementRequest`, `PreparedImage`, `AiSource`.
+  - `packages/core/src/ai/prompts.ts`: `altTextPrompt`, `nameElementPrompt`, `postProcess`, `isGeneric`, limits 125 and 40.
+  - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
+- [x] 2. Write the property and example tests for `postProcess`
+  - `packages/core/src/ai/prompts.prop.test.ts`: 2,000-run property for length, non-empty, no "image of"/"picture of" prefix, no generic word.
+  - _Requirements: 3.1, 3.2, 3.3, 3.5_
+- [x] 3. Build image preparation and hashing
+  - `ai/image-prep.ts` (`prepareImage`, injected fetch, 512px JPEG, base64, sha256) and `ai/hash.ts`.
+  - Failure-path tests in `ai/providers/providers.test.ts`.
+  - _Requirements: 8.6_
+- [x] 4. Build the cache port and its implementations
+  - `ai/cache.ts`: `MemoryCache`, `KeyValueCache`, `IndexedDbCache`, `createWebCache`.
+  - `KeyValueCache` is tested in `providers.test.ts`; the extension wraps `chrome.storage.local` with it in `apps/extension/src/content.ts`.
+  - _Requirements: 1.4_
+- [ ] 4.1 Test `IndexedDbCache` (not done)
+  - No test exercises the IndexedDB path; only `MemoryCache` and `KeyValueCache` are covered.
+  - _Requirements: 1.4_
+- [x] 5. Implement the prebaked provider
+  - `ai/providers/prebaked.ts` with `fromUrl`, `fromMap`, `hhId|filename` keys, malformed-entry filtering.
+  - _Requirements: 7.1, 7.2_
+- [x] 6. Implement the on-device provider
+  - `ai/providers/on-device.ts`: availability states, `downloadModel`, base session plus `clone()`, 20 s timeout, 60 s idle destroy, no throw when `LanguageModel` is missing.
+  - Tests for missing API, unusable states, clone reuse, image input and timeout in `providers.test.ts`.
+  - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6_
+- [ ] 6.1 Test the download progress and the idle destroy (not done)
+  - `downloadModel` is only tested for the no-API case. The 60 s idle timer has no test.
+  - _Requirements: 4.3, 4.6_
+- [x] 7. Implement the cloud provider
+  - `ai/providers/cloud.ts`: 15 s timeout, 429 marks it exhausted for 10 minutes, null on errors.
+  - _Requirements: 5.5_
+- [x] 8. Implement the heuristic provider
+  - `ai/providers/heuristic.ts`: icon dictionary, filename humanising, camera-name rejection, tiny and thin image detection, social host names, `confidentImage` and `confidentName`.
+  - _Requirements: 2.1, 2.2, 2.4, 2.5_
+- [x] 9. Implement `TieredAi`
+  - `ai/describe.ts`: cache, prebaked, confident heuristic, on-device, cloud, heuristic. Disable list, generic fall-through, source reporting.
+  - `ai/describe.prop.test.ts`: totality property over random tier failures, plus ordering and cache tests.
+  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2.3_
+- [x] 10. Add the confident-heuristic step after live Groq testing
+  - Run all 30 Haunted Hollow elements through real Groq; three wrong answers found.
+  - Tiny images and clear icon hints now answer before any AI tier. Tests: "clear icon hints beat the AI", "thin dividers are decorative" in `describe.prop.test.ts`.
+  - _Requirements: 2.1, 2.2_
+- [x] 11. Build the request context for the fixers
+  - `fixers/ai-context.ts`: `buildImageRequest`, `buildElementRequest`, `nearestHeading`; nearest ancestor with its own text.
+  - Regression test "uses the product name, not the section heading" in `fixers/ai-fixers.test.ts`.
+  - _Requirements: 8.5_
+- [x] 12. Implement the AI fixers
+  - `fixers/ai-fixers.ts`: `createImageAltFixer`, `createAccessibleNameFixer`; `needsReview: true`, source notes, attribute snapshot undo.
+  - Tests in `fixers/ai-fixers.test.ts`, including apply-then-undo restoring `outerHTML` for every fixture.
+  - _Requirements: 8.1, 8.2, 8.3, 8.4_
+- [x] 13. Build the cloud function
+  - `apps/web/server/ai-handler.ts`, `groq.ts`, `entry.ts`; `apps/web/vercel.json` rewrites; Vite dev middleware in `apps/web/vite.config.ts`.
+  - Tests in `apps/web/server/ai-handler.test.ts`: routing, CORS, validation, Groq request shape, daily cap.
+  - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.6, 6.3_
+- [x] 14. Bundle the function and guard against a stale bundle
+  - `scripts/build-api.ts` (`pnpm build:api`) writes `apps/web/api/ai.js`.
+  - `apps/web/server/api-bundle.test.ts`: stale check, no imports, no secrets, runs on its own.
+  - _Requirements: 6.1, 6.2, 5.6_
+- [x] 15. Generate and review the prebaked answers
+  - `scripts/generate-prebaked.ts` (`pnpm prebake`) writes a draft to git-ignored `scripts/output/`.
+  - 30 hand-reviewed entries in `apps/web/public/prebaked/haunted-hollow.json`.
+  - _Requirements: 7.1, 7.3_
+- [x] 16. Verify the demo end to end
+  - `tests/e2e/ai-fixers.test.ts`: prebaked fixes offline, per-product image alt, heuristic-only naming.
+  - _Requirements: 1.1, 7.1, 8.1, 8.2_
+- [ ] 17. Cloudflare Worker, KV cap and Miniflare tests (not done)
+  - Replaced by the Vercel function above; no `workers/exorcist-ai` exists.
+  - _Requirements: 5.1, 5.3_

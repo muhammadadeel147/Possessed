@@ -1,0 +1,66 @@
+﻿# Implementation Plan
+- [x] 1. Extract the shared console package
+  - Create `packages/console` with `types.ts`, `rpc.ts`, `controller.ts`, `backend.ts`, `index.ts` and the React UI in `src/ui/`.
+  - Keep the controller free of React and `chrome.*`; export one public `index.ts`.
+  - _Requirements: 3.2, 5.1, 5.3_
+- [x] 2. Write the RPC layer
+  - `RpcEndpoint` with requests, replies, events, timeouts, close and malformed-message handling in `packages/console/src/rpc.ts`.
+  - Tests in `packages/console/src/rpc.test.ts`, including the reply-matching property test.
+  - _Requirements: 3.2, 3.5, 3.6_
+- [x] 3. Build the SeanceController
+  - Audit, spirits, intensity, Drain mode, togglePossession, exorcise, pause/resume/cancel, undo, destroy, feed and announcements.
+  - Tests in `packages/console/src/controller.test.ts`.
+  - _Requirements: 3.1, 3.3, 5.1, 5.4, 6.1, 6.2_
+- [x] 4. Build the SÃ©ance Console UI
+  - `SeanceConsole.tsx`, `SeanceTab.tsx`, `GrimoireTab.tsx`, `SettingsTab.tsx`, `AboutTab.tsx`, `controls.tsx`, `glyphs.tsx`, `console.css`.
+  - Safety notice, meter, six spirit cards, exorcism panel with feed, Grimoire filters and exports, About with W3C WAI links.
+  - Tests in `packages/console/src/ui/console.test.tsx`.
+  - _Requirements: 5.1, 5.2, 5.3, 5.5, 5.6, 5.8, 6.1, 6.3, 6.4_
+- [x] 5. Write the manifest and icons
+  - `apps/extension/manifest.json` (MV3, permissions, optional host permissions, commands, CSP, side panel).
+  - `icon.svg` and `scripts/make-icons.ts` render `public/icons/icon-{16,32,48,128}.png`.
+  - _Requirements: 1.2, 1.3, 1.4_
+- [x] 6. Write the own build script
+  - `scripts/build.ts`: content IIFE, worker ES module, side panel page; `--watch` and `--e2e` modes.
+  - Keep the worker small by importing types only (about 4 KB, down from 1.27 MB).
+  - _Requirements: 1.4, 1.6_
+- [x] 7. Implement the service worker and router
+  - `src/service-worker.ts`: open panel on action click, keyboard commands, content-script injection, fetch broker.
+  - `src/worker/router.ts` and `src/shared/messages.ts` without `chrome.*`.
+  - Tests in `apps/extension/src/worker/router.test.ts`.
+  - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 7.2, 7.5_
+- [x] 8. Implement the content script
+  - `src/content.ts`: single controller per page, port handlers, storage-backed AI cache, tier list (prebaked only on Haunted Hollow, on-device, cloud when allowed).
+  - `src/content/bridges.ts`: `workerJsonFetch`, `imageFetch`, `PanelOnDeviceProvider`.
+  - _Requirements: 3.1, 3.2, 3.3, 3.4, 7.2_
+- [x] 9. Implement the side panel backend
+  - `src/sidepanel/panel-backend.ts` follows the active tab, injects on demand, reconnects after reload, handles unsupported and needs-access states.
+  - On-device AI handlers and the optional host permission request live here.
+  - _Requirements: 2.1, 2.2, 2.3, 2.5, 2.6, 2.7, 7.3, 7.4_
+- [x] 10. Implement settings storage
+  - `src/shared/settings-store.ts` with cloud off by default; validation through `mergeSettings`.
+  - _Requirements: 7.1, 7.6_
+- [x] 11. Write the extension e2e tests
+  - `tests/e2e/extension.test.ts`: worker-driven exorcism, console-driven exorcism with axe audits of three tabs, unsupported-page screen.
+  - _Requirements: 8.1, 8.2, 8.4_
+- [x] 12. Package and document
+  - `scripts/package.ts` writes `possessed-extension.zip` (`pnpm package:ext`); `docs/INSTALL_EXTENSION.md`; the on-device AI decision in `docs/ARCHITECTURE.md`.
+  - Release v1.0.0 published with the zip (per the build log).
+  - _Requirements: 1.1, 1.5_
+- [ ] 13. Verify on-device AI on a device with Gemini Nano (not done)
+  - The side-panel placement follows Chrome's docs and has not been tested on real hardware.
+  - _Requirements: 7.4_
+- [ ] 14. Measure `LanguageModel` in the offscreen document, side panel and worker (not done)
+  - The brief asked for this comparison; the side panel was chosen from documentation.
+- [ ] 15. Add a sound on/off setting to the console (not done)
+  - The brief listed it. `Settings` has no sound field and the Void's speech follows the Void spirit only.
+  - _Requirements: 7.7_
+- [ ] 16. Add a sigil to each feed row (not done)
+  - Rows show source, rule, text and review badges only.
+  - _Requirements: 6.1_
+- [ ] 17. Automate a test for keyboard shortcuts (not done)
+  - The worker's command handler is exercised only by hand.
+  - _Requirements: 4.1, 4.2, 4.3, 4.4_
+- [ ] 18. Run the extension e2e test in CI (not done)
+  - `.github/workflows/ci.yml` does not run Playwright.
+  - _Requirements: 8.4_

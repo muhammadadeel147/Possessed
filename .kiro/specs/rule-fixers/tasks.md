@@ -1,0 +1,50 @@
+# Implementation Plan
+
+- [x] 1. Fixer contract and registry
+  - `packages/core/src/fixers/types.ts`: `Fixer`, `FixResult`, `FixerContext`, `FixSource`; the no-attribute-removal rule is documented on `undo`.
+  - `packages/core/src/fixers/registry.ts`: `FixerRegistry` with report-only fallback.
+  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
+- [x] 2. Contrast maths
+  - `packages/core/src/color/contrast-math.ts`: luminance, ratio, `parseColour`, `alphaComposite`, `resolveBackground`, `isLargeText`, `toHex`.
+  - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
+- [x] 3. `fixContrast` in OKLCH
+  - `packages/core/src/color/adjust.ts`: bisection of lightness with a 0.05 margin, both directions, black or white fallback.
+  - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
+- [x] 4. Fix the one-direction search bug
+  - The property test shrank to black text on `rgb(0, 58, 252)` at 7:1. The fixer looked only toward black.
+  - The search now tries both directions and returns the better of black or white when the target is unreachable.
+  - _Requirements: 3.3, 3.5, 3.6_
+- [x] 5. Contrast fixer
+  - `packages/core/src/fixers/contrast.ts`: target 3.0 or 4.5, inline `color` with `!important`, review flag for unresolvable backgrounds, exact `style` undo.
+  - _Requirements: 4.1, 4.2, 4.3, 4.4_
+- [x] 6. Form label, html lang and target size fixers
+  - `packages/core/src/fixers/form-label.ts`, `html-lang.ts`, `target-size.ts`.
+  - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
+- [x] 7. Report-only and fake-button fixers
+  - `packages/core/src/fixers/report-only.ts` and `fake-button.ts` with `findFakeButtons`.
+  - _Requirements: 6.1, 6.2, 7.1, 7.2, 7.3_
+- [x] 8. Default registry and `applyRuleFixers`
+  - `packages/core/src/fixers/defaults.ts`: registers all fixers, runs audit, applies fixers, handles images first.
+  - _Requirements: 7.4_
+- [x] 9. Contrast property tests
+  - `packages/core/src/color/contrast.prop.test.ts`: meets target or best extreme, hue within 10Â°, valid output, unit checks, `ContrastFixer` undo property.
+  - _Requirements: 3.1, 3.5, 3.6, 4.4_
+- [x] 10. Fixer unit tests and undo property
+  - `packages/core/src/fixers/fixers.test.ts`: per-fixer tests, registry routing, apply-then-undo property over four fixtures.
+  - _Requirements: 1.3, 1.6, 5.1, 5.2, 5.5, 6.2, 7.1, 7.2_
+- [x] 11. Playwright on Haunted Hollow
+  - `tests/e2e/rule-fixers.test.ts`: `color-contrast`, `label`, `select-name`, `target-size` and `html-has-lang` reach 0 nodes.
+  - Surfaced the missing `elementRef` and the concurrent axe runs, both fixed in `packages/core/src/audit/axe.ts`.
+  - _Requirements: 4.1, 5.1, 5.3, 5.4, 7.4_
+- [ ] 12. Alpha backgrounds in the contrast property test (not done)
+  - The brief asked for random background alpha of at least 0.5 composited on white. The generator uses opaque colours.
+  - _Requirements: 2.3, 3.6_
+- [ ] 13. Undo property across every fixer (not done)
+  - `html-lang` and `report-only` are covered by unit tests only.
+  - _Requirements: 1.6_
+- [ ] 14. Raise default property run counts to thousands (not done)
+  - Default is 500 runs for contrast and 40 for the undo property. `FC_NUM_RUNS=1000` raises them on demand.
+  - _Requirements: 3.6_
+- [ ] 15. Fake-button check in the Haunted Hollow e2e (not done)
+  - `findFakeButtons` is unit-tested only.
+  - _Requirements: 7.3, 7.4_
