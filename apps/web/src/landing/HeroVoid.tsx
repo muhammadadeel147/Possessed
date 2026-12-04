@@ -15,29 +15,45 @@ export const CLEANSED_READING = [
 ];
 
 type Phase = 'idle' | 'broken' | 'revealed' | 'cleansed';
-const CAPTION_MS = 1500;
+/** Every caption stays up at least this long, so it can be read even when the speech is short. */
+export const MIN_CAPTION_MS = 1200;
 
 function speak(text: string, onEnd: () => void): () => void {
   let finished = false;
+  let spoken = false;
+  let shown = false;
   const done = () => {
     if (finished) return;
     finished = true;
     onEnd();
   };
+  const maybeDone = () => {
+    if (spoken && shown) done();
+  };
+  const minimum = setTimeout(() => {
+    shown = true;
+    maybeDone();
+  }, MIN_CAPTION_MS);
   // A timer backs up the 'end' event, which some voices never fire.
-  const timer = setTimeout(done, Math.max(CAPTION_MS, text.length * 85 + 600));
+  const fallback = setTimeout(done, Math.max(MIN_CAPTION_MS, text.length * 85 + 600) + 400);
   if (typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') {
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 1.15;
     u.pitch = 0.9;
     u.lang = 'en';
-    u.onend = done;
+    u.onend = () => {
+      spoken = true;
+      maybeDone();
+    };
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
+  } else {
+    spoken = true;
   }
   return () => {
     finished = true;
-    clearTimeout(timer);
+    clearTimeout(minimum);
+    clearTimeout(fallback);
     if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
   };
 }
