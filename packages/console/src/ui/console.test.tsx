@@ -67,8 +67,12 @@ describe('SeanceConsole', () => {
     await backend.updateSettings({ safetyAccepted: true });
     await render(backend);
     await act(async () => { byText('Summon audit')!.click(); });
-    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    // Wait for the audit itself, not a fixed delay: axe is slower on CI runners.
     const meter = container.querySelector('[role="meter"]')!;
+    const deadline = Date.now() + 10_000;
+    while (meter.getAttribute('aria-valuenow') === '0' && Date.now() < deadline) {
+      await act(async () => { await new Promise((r) => setTimeout(r, 25)); });
+    }
     expect(Number(meter.getAttribute('aria-valuenow'))).toBeGreaterThan(0);
     expect(container.textContent).toMatch(/Last audit: \d+ violations across \d+ rules\./);
   });
