@@ -20,6 +20,7 @@ export { Void } from './spirits/void/void';
 export { createMotionPolicy, flashGuard } from './host/motion';
 export { getPossessedHost, destroyPossessedHost, PossessedHost } from './host/possessed-host';
 export { BrowserSpeech, FakeSpeech } from './host/speech-port';
+export type { BrowserSpeechOptions } from './host/speech-port';
 export { SafetyNotice, MemoryStorage } from './host/safety-notice';
 export type { SafetyChoice, StoragePort } from './host/safety-notice';
 export { runAudit } from './audit/axe';

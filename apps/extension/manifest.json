@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Possessed — Accessibility Séance",
+  "short_name": "Possessed",
+  "description": "Feel the accessibility barriers on any page through six simulations, then audit, fix and report them.",
+  "version": "0.0.0",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open the Séance Console",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "optional_host_permissions": ["<all_urls>"],
+  "commands": {
+    "toggle-possession": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Possess this page with the spirits the audit finds, or release them"
+    },
+    "enter-void": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Enter the Void (hear the page as a screen reader would)"
+    },
+    "start-exorcism": {
+      "suggested_key": { "default": "Alt+Shift+E" },
+      "description": "Begin the exorcism"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}

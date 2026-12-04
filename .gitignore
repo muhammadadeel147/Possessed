@@ -10,3 +10,5 @@ coverage/
 !.env.example
 .vercel
 scripts/output/
+dist-e2e/
+possessed-extension.zip

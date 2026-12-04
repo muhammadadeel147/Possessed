@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Possessed icon: an eye inside a candle flame, ectoplasm on void. Original artwork. -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#7CFFB2" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7CFFB2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#07060B"/>
+  <circle cx="64" cy="68" r="54" fill="url(#glow)"/>
+  <!-- flame -->
+  <path d="M64 10 C86 36 102 56 102 78 A38 38 0 0 1 26 78 C26 56 42 36 64 10 Z"
+        fill="none" stroke="#7CFFB2" stroke-width="9" stroke-linejoin="round"/>
+  <!-- eye -->
+  <path d="M38 78 Q64 56 90 78 Q64 100 38 78 Z" fill="#7CFFB2"/>
+  <circle cx="64" cy="78" r="10" fill="#07060B"/>
+  <circle cx="68" cy="74" r="3.5" fill="#ECE6D9"/>
+</svg>

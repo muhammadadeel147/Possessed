@@ -50,6 +50,20 @@ page DOM
 - **Images before links.** An image's new alt text names the link around it, so that link needs no fix of its own; the Grimoire lists it under "Also cleansed" with the reason.
 - **Report-only rules are not tasks.** Heading order and landmarks need a human; they appear in the Grimoire under "Spirits that need a human exorcist".
 
-## Open question for Stage 9
+## Extension architecture (Stage 9)
 
-Which extension contexts expose `LanguageModel` (offscreen document, side panel, service worker) on current Chrome Stable still has to be verified. The finding goes here.
+```
+side panel (React SeanceConsole, ExtensionBackend)
+   │  long-lived port "possessed-seance", RpcEndpoint (requests, responses, events)
+   ▼
+content script (content.js, IIFE) ── createPossession(document) from packages/core
+   │  chrome.runtime messages
+   ▼
+service worker (service-worker.js) ── injection, shortcuts, cloud and image fetches
+```
+
+- **One console, two backends.** The console UI and `SeanceController` live in `packages/console`. The extension reaches the page through `ExtensionBackend` (port RPC). The web `/seance` demo will use `LocalBackend` on the same document.
+- **On-device AI runs in the side panel.** Chrome's docs say the Prompt API (`LanguageModel`) is available to extensions from Chrome 138, and that a model download needs a user gesture in a visible page. The side panel is visible and receives the gesture, so it hosts the model, and the content script asks it through the port (`PanelOnDeviceProvider`). There is no offscreen document and no `offscreen` permission. This follows the docs and has not yet been verified on a device with Gemini Nano.
+- **Cross-origin fetches go through the service worker.** Cloud requests and image pixels for AI are fetched by the worker, so the page's CSP and CORS rules don't block them. Image access needs the optional `<all_urls>` host permission, requested from Settings.
+- **Three builds.** `apps/extension/scripts/build.ts` builds `content.js` (IIFE, because content scripts can't be modules), `service-worker.js` (ESM) and the side panel page. `--e2e` writes `dist-e2e` with localhost host permissions so Playwright can drive it.
+- **Small worker.** The worker imports only `@possessed/console/types`, and `packages/core` is marked `sideEffects: false`, which keeps the worker near 4 KB.

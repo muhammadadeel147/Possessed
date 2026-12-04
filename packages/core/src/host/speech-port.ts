@@ -8,10 +8,21 @@ export interface SpeechPort {
   cancel(): void;
 }
 
+export interface BrowserSpeechOptions {
+  rate?: number;
+  /** Exact SpeechSynthesisVoice.name to use; falls back to a local English voice. */
+  voiceName?: string;
+}
+
 export class BrowserSpeech implements SpeechPort {
   private _voices: SpeechSynthesisVoice[] = [];
+  /** Speaking rate; change it at any time (e.g. from a settings screen). */
+  rate: number;
+  voiceName: string | undefined;
 
-  constructor() {
+  constructor(options: BrowserSpeechOptions = {}) {
+    this.rate = options.rate ?? 1.15;
+    this.voiceName = options.voiceName;
     if (typeof speechSynthesis === 'undefined') return;
     // Voices load asynchronously in some browsers.
     const load = () => { this._voices = speechSynthesis.getVoices(); };
@@ -20,6 +31,10 @@ export class BrowserSpeech implements SpeechPort {
   }
 
   private _bestVoice(): SpeechSynthesisVoice | null {
+    if (this.voiceName) {
+      const chosen = this._voices.find((v) => v.name === this.voiceName);
+      if (chosen) return chosen;
+    }
     const preferred = this._voices.find(
       (v) => v.lang.startsWith('en') && v.localService,
     );
@@ -30,7 +45,7 @@ export class BrowserSpeech implements SpeechPort {
     if (typeof speechSynthesis === 'undefined') return;
     speechSynthesis.cancel();
     const utt = new SpeechSynthesisUtterance(text);
-    utt.rate = 1.15;
+    utt.rate = this.rate;
     utt.pitch = 0.9;
     const voice = this._bestVoice();
     if (voice) utt.voice = voice;
