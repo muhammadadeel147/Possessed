@@ -6,7 +6,7 @@ Total length: **2:50**. Voiceover is calm and dry, with no shouting.
 
 **Ethics reminder:** the barrier is the monster, never the person. Do not call any person or condition scary, cursed or broken. Say "screen reader users" and "blind people".
 
-**Recording setup:** 1920×1080, browser zoom 100%, `prefers-reduced-motion` off for the capture. Record the web app at `<LIVE_URL>` for the hero and the `/seance` tour. Record the extension for the 0:30 to 1:20 block if you want the side panel in frame. No flashing cuts: use dissolves of 300 ms or longer (WCAG 2.3.1).
+**Recording setup:** 1920×1080, browser zoom 100%, `prefers-reduced-motion` off for the capture. Record the web app at `https://possessed-rust.vercel.app` for the hero and the `/seance` tour. Record the extension for the 0:30 to 1:20 block if you want the side panel in frame. No flashing cuts: use dissolves of 300 ms or longer (WCAG 2.3.1).
 
 ---
 
@@ -106,7 +106,7 @@ Total length: **2:50**. Voiceover is calm and dry, with no shouting.
 
 **Caption:**
 "Your website is haunted by the barriers you built. Feel them. Then exorcise them."
-`<LIVE_URL>` and github.com/muhammadadeel147/Possessed
+`https://possessed-rust.vercel.app` and github.com/muhammadadeel147/Possessed
 
 ---
 

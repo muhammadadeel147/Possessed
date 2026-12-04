@@ -12,9 +12,9 @@ Built for **Kiroween 2026**, Costume Contest category, with the Kiro IDE.
 
 ## Try it in 60 seconds
 
-1. **No install:** open **<LIVE_URL>/seance?tour** and press **Begin the tour**. Five steps (Fog, Drain, Tremor, Void, Exorcise) take about two minutes; just press Next.
+1. **No install:** open **https://possessed-rust.vercel.app/seance?tour** and press **Begin the tour**. Five steps (Fog, Drain, Tremor, Void, Exorcise) take about two minutes; just press Next.
 2. **Chrome extension:** download `possessed-extension.zip` from the [latest release](https://github.com/muhammadadeel147/Possessed/releases/latest), unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the folder. Click the Possessed icon on any page. Details: [docs/INSTALL_EXTENSION.md](docs/INSTALL_EXTENSION.md).
-3. **Bookmarklet:** on <LIVE_URL>, drag **Possess** to your bookmarks bar. It possesses and audits any page (no AI, no fixes); sites with a strict Content Security Policy block it.
+3. **Bookmarklet:** on https://possessed-rust.vercel.app, drag **Possess** to your bookmarks bar. It possesses and audits any page (no AI, no fixes); sites with a strict Content Security Policy block it.
 
 Everything is free to run. The demo store works with no network AI at all.
 
@@ -40,7 +40,7 @@ Each spirit personifies a design decision, never a person. Every card says: "Thi
 
 The audit runs axe-core against WCAG 2.2 A and AA and turns the result into a **Possession Level** from 0 to 100%. The exorcism then fixes violations one by one: contrast, form labels, page language and target size by rule, alt text and button names by AI. Each fix plays a cleansing effect, the page is re-audited after every five fixes, and spirits weaken as their barriers go. On Haunted Hollow it takes serious and critical violations from 43 to 0 and the level from 99% to 0% with 38 fixes. Every fix can be undone exactly.
 
-The **Grimoire** lists each fix with its before and after markup, its source (rule, prebaked, on-device AI, cloud AI or heuristic) and a "needs review" flag, and exports Markdown and JSON. See the [sample Grimoire](<LIVE_URL>/grimoire/demo). A 0% level means automated checks found nothing more, not that the page is accessible, and Possessed says so every time.
+The **Grimoire** lists each fix with its before and after markup, its source (rule, prebaked, on-device AI, cloud AI or heuristic) and a "needs review" flag, and exports Markdown and JSON. See the [sample Grimoire](https://possessed-rust.vercel.app/grimoire/demo). A 0% level means automated checks found nothing more, not that the page is accessible, and Possessed says so every time.
 
 | | |
 |---|---|

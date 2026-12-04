@@ -1,6 +1,6 @@
 # I built a ghost that haunts inaccessible websites (with Kiro)
 
-*I wrote this for the Kiroween Hackathon 2026. The project is called Possessed. Code: https://github.com/muhammadadeel147/Possessed. Try it: `<LIVE_URL>`.*
+*I wrote this for the Kiroween Hackathon 2026. The project is called Possessed. Code: https://github.com/muhammadadeel147/Possessed. Try it: `https://possessed-rust.vercel.app`.*
 
 Open a page with no labels and turn on a screen reader. You hear this:
 
@@ -59,7 +59,7 @@ I did not run the hardening stage on ten real sites. I have not verified on-devi
 
 ## Try it
 
-Open `<LIVE_URL>/seance` and press Next through the five-step tour: Fog, Drain, Tremor, Void, Exorcise. It takes about a minute and needs no install. The extension zip is on the [v1.0.0 release](https://github.com/muhammadadeel147/Possessed/releases/tag/v1.0.0). If you want to read more about the real conditions behind these simulations, start with the W3C Web Accessibility Initiative at w3.org/WAI.
+Open `https://possessed-rust.vercel.app/seance` and press Next through the five-step tour: Fog, Drain, Tremor, Void, Exorcise. It takes about a minute and needs no install. The extension zip is on the [v1.0.0 release](https://github.com/muhammadadeel147/Possessed/releases/tag/v1.0.0). If you want to read more about the real conditions behind these simulations, start with the W3C Web Accessibility Initiative at w3.org/WAI.
 
 If you build for the web, go hear your own page once. It takes ten seconds, and it changes what you ship.
 

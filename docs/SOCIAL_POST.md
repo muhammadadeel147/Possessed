@@ -2,10 +2,10 @@
 
 ## Short post (X / Bluesky / Mastodon)
 
-Under 280 characters. Attach the 2:50 video or a GIF of the Void. Replace `<LIVE_URL>` before posting.
+Under 280 characters. Attach the 2:50 video or a GIF of the Void. Replace `https://possessed-rust.vercel.app` before posting.
 
 ```
-#KiroweenHackathon26 My favourite thing about @kirodotdev: its property tests found 3 real bugs in Possessed and shrank each to a tiny input, like one <p title="old">. Try the haunted demo: <LIVE_URL>
+#KiroweenHackathon26 My favourite thing about @kirodotdev: its property tests found 3 real bugs in Possessed and shrank each to a tiny input, like one <p title="old">. Try the haunted demo: https://possessed-rust.vercel.app
 ```
 
 Check the character count after you swap in the real URL. Links count as about 23 characters on X. If it runs over, drop "real".
@@ -32,7 +32,7 @@ On the demo store, the exorcism takes serious and critical violations from 43 to
 
 Honest limits: I have not tested on-device AI on real Gemini Nano hardware, and I did not finish hardening on ten real sites.
 
-Try it in about a minute, no install: <LIVE_URL>/seance
+Try it in about a minute, no install: https://possessed-rust.vercel.app/seance
 Code and extension: https://github.com/muhammadadeel147/Possessed
 
 #Accessibility #WCAG #a11y #Kiro

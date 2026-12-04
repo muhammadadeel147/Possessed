@@ -1,6 +1,6 @@
 # Devpost submission: POSSESSED
 
-Ready to paste. Replace `<LIVE_URL>` before submitting.
+Ready to paste. Replace `https://possessed-rust.vercel.app` before submitting.
 
 **Project name:** Possessed
 **Tagline:** Your website is haunted by the barriers you built. Feel them. Then exorcise them.
@@ -8,7 +8,7 @@ Ready to paste. Replace `<LIVE_URL>` before submitting.
 **Category:** Costume Contest
 
 **Links**
-- Live demo: `<LIVE_URL>` (open `/seance` for the guided tour)
+- Live demo: `https://possessed-rust.vercel.app` (open `/seance` for the guided tour)
 - Code: https://github.com/muhammadadeel147/Possessed
 - Extension download: https://github.com/muhammadadeel147/Possessed/releases/tag/v1.0.0 (`possessed-extension.zip`)
 - Install steps: `docs/INSTALL_EXTENSION.md`
@@ -102,8 +102,8 @@ It ships three ways: a Chrome MV3 extension with a side-panel Séance Console, a
 
 ## Testing instructions for judges (free, no account)
 
-1. Open `<LIVE_URL>/seance` and press Next through the five-step tour: Fog, Drain, Tremor, Void, Exorcise.
-2. Open `<LIVE_URL>/grimoire/demo` to see a sample report.
+1. Open `https://possessed-rust.vercel.app/seance` and press Next through the five-step tour: Fog, Drain, Tremor, Void, Exorcise.
+2. Open `https://possessed-rust.vercel.app/grimoire/demo` to see a sample report.
 3. Optional: install the extension from the v1.0.0 release zip (Chrome 116 or later; Developer mode, Load unpacked). Steps are in `docs/INSTALL_EXTENSION.md`.
 4. On-device AI needs Chrome 138 or later with Gemini Nano. Without it, the demo uses prebaked answers and heuristics, so no key is needed.
 
