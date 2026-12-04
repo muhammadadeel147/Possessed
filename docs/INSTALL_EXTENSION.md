@@ -32,4 +32,4 @@ Keyboard shortcuts (change them at `chrome://extensions/shortcuts`):
 
 ## Cloud AI
 
-Cloud AI is **off** by default in the extension. No page content leaves your browser until you turn on **Allow cloud AI fallback** in Settings. The **Cloud API address** setting is empty by default. Set it to your deployed web app's function, such as `https://<project>.vercel.app/api`, or `http://localhost:5173/api` when running `pnpm dev`. On-device AI is always tried first.
+Cloud AI is **off** by default in the extension. No page content leaves your browser until you turn on **Allow cloud AI fallback** in Settings. The **Cloud API address** setting defaults to the public Possessed function, `https://possessed-rust.vercel.app/api`. Change it to your own deployment, or to `http://localhost:5173/api` for local development. On-device AI is always tried first.

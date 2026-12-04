@@ -5,8 +5,11 @@ import { DEFAULT_SETTINGS, mergeSettings } from '@possessed/console/types';
 import type { Settings } from '@possessed/console/types';
 import { SETTINGS_KEY } from './messages';
 
+/** Public Possessed API. Used only after the user turns on cloud AI. */
+export const DEFAULT_CLOUD_ENDPOINT = 'https://possessed-rust.vercel.app/api';
+
 /** Extension defaults: cloud AI is opt-in. */
-export const EXTENSION_DEFAULTS: Settings = { ...DEFAULT_SETTINGS, cloud: false };
+export const EXTENSION_DEFAULTS: Settings = { ...DEFAULT_SETTINGS, cloud: false, cloudEndpoint: DEFAULT_CLOUD_ENDPOINT };
 
 export async function loadSettings(): Promise<Settings> {
   const stored = await chrome.storage.local.get(SETTINGS_KEY);
