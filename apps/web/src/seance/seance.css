@@ -78,6 +78,15 @@
   min-height: 0;
 }
 
+/* Pinned on wide screens: scrollIntoView inside the store frame would otherwise scroll this page too. */
+@media (min-width: 901px) {
+  .ss-page {
+    position: fixed;
+    inset: 0;
+    height: auto;
+  }
+}
+
 @media (max-width: 900px) {
   .ss-page {
     height: auto;
