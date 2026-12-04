@@ -25,7 +25,12 @@ async function chat(apiKey: string | undefined, body: Record<string, unknown>): 
       body: JSON.stringify(body),
       signal: ac.signal,
     });
-    if (!res.ok) throw new BackendUnavailable(`groq ${res.status}`);
+    if (!res.ok) {
+      // Groq's error body describes the request problem (never the key). Log it server-side only.
+      const detail = (await res.text().catch(() => '')).slice(0, 300);
+      console.warn(`[possessed/api] Groq ${res.status} for ${String(body.model)}: ${detail}`);
+      throw new BackendUnavailable(`groq ${res.status}`);
+    }
     const json = (await res.json()) as { choices?: { message?: { content?: unknown } }[] };
     const content = json.choices?.[0]?.message?.content;
     return typeof content === 'string' ? content : '';
