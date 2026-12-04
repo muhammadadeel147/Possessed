@@ -152,7 +152,7 @@ Optional variables: `DAILY_CAP` (default 800 calls per day per server instance) 
 - Automated checks catch only part of WCAG. A 0% Possession Level is not a claim of accessibility.
 - The simulations are approximations, not medical models.
 - On-device AI follows Chrome's documentation but has not been verified on a machine with Gemini Nano.
-- The planned hardening pass on ten real public sites (Stage 11) was not done, so expect rough edges on complex pages: closed shadow DOM, cross-origin iframes and strict CSPs.
+- Only two live sites have been tested so far (Hacker News 47% → 0%, Wikipedia 97% → 75%; see [docs/REAL_WORLD_TESTS.md](docs/REAL_WORLD_TESTS.md)). The planned ten-site pass (Stage 11) was not done, so expect rough edges on complex pages: closed shadow DOM, cross-origin iframes and single-page apps.
 - The cloud tier's daily cap is counted per server instance, so it is a soft limit. Groq's free tier allows only a few images per minute.
 - The extension is not on the Chrome Web Store yet; it installs unpacked.
 
