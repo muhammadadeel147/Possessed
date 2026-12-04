@@ -2,8 +2,9 @@
  * prompts.ts — the two prompts and the post-processing rules shared by every
  * AI tier (on-device, cloud via the Worker, heuristic).
  *
- * Pure and DOM-free: the Cloudflare Worker imports this file directly, so there
- * is a single source of truth for the rules.
+ * Pure and DOM-free: the /api server function (apps/web/server) imports this
+ * file too, so there is a single source of truth for the rules. After editing,
+ * run `pnpm build:api`.
  */
 
 export const ALT_MAX = 125;

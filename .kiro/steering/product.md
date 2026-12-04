@@ -30,7 +30,7 @@ Possessed is an accessibility tool that lets developers *experience* the accessi
 ## Non-negotiable principles
 - **The barrier is the monster, never the person.** Copy never portrays disabled people as ghosts, monsters or curses. Spirits personify *inaccessible design*. See `accessibility-ethics.md`.
 - **Possessed itself must be exemplary:** WCAG 2.2 AA minimum for its own UI, AAA contrast for body text, fully keyboard operable, respects `prefers-reduced-motion`, no flashing above 3 Hz.
-- **$0 to run:** AI uses Chrome built-in Gemini Nano first, then a free Cloudflare Workers AI fallback, then heuristics. The Haunted Hollow demo works with AI fully offline via prebaked results.
+- **$0 to run:** AI uses Chrome built-in Gemini Nano first, then a free Groq fallback through a Vercel function, then heuristics. The Haunted Hollow demo works with AI fully offline via prebaked results.
 - **Honest output:** AI-generated fixes are labelled and flagged for human review. Never claim a page is "fully accessible"; automated tools catch only part of WCAG issues.
 - **Reversible:** Every possession and every fix can be undone. Exorcising a spirit restores the DOM exactly.
 

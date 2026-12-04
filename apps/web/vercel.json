@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/describe-image", "destination": "/api/ai?route=describe-image" },
+    { "source": "/api/name-element", "destination": "/api/ai?route=name-element" },
+    { "source": "/api/health", "destination": "/api/ai?route=health" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

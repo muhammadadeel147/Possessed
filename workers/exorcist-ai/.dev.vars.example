@@ -1,2 +1,0 @@
-# Copy to .dev.vars (git-ignored) for `pnpm worker:dev`.
-GROQ_API_KEY=gsk_your_key_here

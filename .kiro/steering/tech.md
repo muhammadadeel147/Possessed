@@ -14,9 +14,9 @@ inclusion: always
 - **Diffs:** `diff` (jsdiff) for the Grimoire.
 - **Colour math:** `culori` (OKLCH conversion, WCAG contrast).
 - **Testing:** Vitest + jsdom/happy-dom for unit tests. **fast-check** for property-based tests. Playwright for e2e (web app and the extension loaded via a persistent context).
-- **Cloud AI fallback:** Cloudflare Worker (`wrangler`) acting as a proxy. Backend 1: Groq free tier (`qwen/qwen3.8-27b` for images, `openai/gpt-oss-20b` for labels). Backend 2: the Workers AI binding (`@cf/meta/llama-3.2-11b-vision-instruct`, `@cf/meta/llama-3.1-8b-instruct`) when Groq is rate-limited or down. Free tiers only. See `ai-layer.md`.
+- **Cloud AI fallback:** one Vercel function (`apps/web/api/ai.js`, bundled from `apps/web/server/`) that calls the Groq free tier (`qwen/qwen3.8-27b` for images, `openai/gpt-oss-20b` for labels). No Cloudflare, no CLI. Free tiers only. See `ai-layer.md`.
 - **On-device AI:** Chrome built-in Prompt API (`LanguageModel`, Gemini Nano) with image input.
-- **Hosting:** Web app on Cloudflare Pages / Vercel / Netlify free tier.
+- **Hosting:** Web app and its `/api` function on the Vercel free tier (Root Directory `apps/web`).
 - **Lint/format:** ESLint (typescript-eslint, jsx-a11y, react-hooks) + Prettier.
 
 ## Engineering rules
@@ -29,7 +29,8 @@ inclusion: always
 7. **Privacy:** Never send page content to the cloud without the user opting in (setting: "Allow cloud AI fallback", default ON for the web demo and OFF→prompt in the extension). On-device AI is always preferred.
 8. **Tests are part of done.** Every task adds or updates tests. Property-based tests for every pure algorithm (contrast fixer, scoring, scramble invariants, reversibility, message splitting).
 9. **Small commits.** One logical change per commit, conventional commit messages (`feat(core): add the drain spirit`).
-10. **Secrets:** No API keys in the repo, the web app or the extension bundle. The only key, `GROQ_API_KEY`, is a Cloudflare Worker secret set with `wrangler secret put`. Local dev reads it from `workers/exorcist-ai/.dev.vars`, which is git-ignored.
+10. **Secrets:** No API keys in the repo, the web app or the extension bundle. The only key, `GROQ_API_KEY`, is a server-side environment variable: set in Vercel Project Settings → Environment Variables, and locally in `apps/web/.env.local` (git-ignored). It has no `VITE_` prefix, so Vite never exposes it to the browser. The extension may also offer a bring-your-own-key setting stored in `chrome.storage.local`.
+11. **Server code is bundled.** After changing `apps/web/server/` or `packages/core/src/ai/prompts.ts`, run `pnpm build:api` and commit `apps/web/api/ai.js`. A test fails when it is stale.
 
 ## Commands (keep these working)
 - `pnpm install`
@@ -39,4 +40,5 @@ inclusion: always
 - `pnpm test:e2e`: Playwright
 - `pnpm lint` / `pnpm typecheck`
 - `pnpm build`: builds everything
-- `pnpm worker:dev` / `pnpm worker:deploy`: Cloudflare Worker
+- `pnpm build:api`: rebundle the `/api` Vercel function
+- `pnpm prebake`: draft prebaked AI answers for Haunted Hollow (needs a Groq key)

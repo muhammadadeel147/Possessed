@@ -51,7 +51,7 @@ export function installDevHook(): void {
 
   const hook = {
     applyRuleFixers: () => applyRuleFixers(document),
-    /** Rule fixers plus AI fixers. Prebaked only, unless a Worker endpoint is given. */
+    /** Rule fixers plus AI fixers. Prebaked only, unless a cloud endpoint is given (e.g. '/api'). */
     applyAllFixers: (options: { endpoint?: string; usePrebaked?: boolean } = {}) => {
       const providers = [
         ...(options.usePrebaked === false ? [] : [prebaked]),

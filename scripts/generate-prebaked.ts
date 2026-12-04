@@ -1,9 +1,11 @@
 /**
- * Draft prebaked answers for Haunted Hollow using the deployed Worker.
+ * Draft prebaked answers for Haunted Hollow using the cloud AI endpoint.
  *
- *   WORKER_URL=https://exorcist-ai.<you>.workers.dev pnpm prebake
+ *   pnpm prebake                                     (uses http://localhost:5173/api)
+ *   API_URL=https://<project>.vercel.app/api pnpm prebake
  *
- * Needs the dev server running (pnpm dev). Writes
+ * Needs the dev server running (pnpm dev) and a Groq key in apps/web/.env.local
+ * (or a deployed API_URL). Writes
  * apps/web/public/prebaked/haunted-hollow.generated.json and prints a review
  * table. It never overwrites the reviewed haunted-hollow.json: copy the lines
  * you approve by hand.
@@ -15,8 +17,8 @@ import { chromium } from '@playwright/test';
 import { postProcess } from '../packages/core/src/ai/prompts';
 import { products } from '../apps/web/src/haunted-hollow/products';
 
-const WORKER = process.env.WORKER_URL?.replace(/\/+$/, '');
 const BASE = process.env.BASE_URL ?? 'http://localhost:5173';
+const API = (process.env.API_URL ?? `${BASE}/api`).replace(/\/+$/, '');
 const OUT = resolve('apps/web/public/prebaked/haunted-hollow.generated.json');
 
 interface PrebakeRequest {
@@ -32,7 +34,7 @@ async function ask(req: PrebakeRequest): Promise<{ text: string; decorative: boo
   const payload = req.kind === 'image'
     ? { imageBase64: req.imageBase64, context: req.context }
     : { html: req.html, context: req.context };
-  const res = await fetch(WORKER + path, {
+  const res = await fetch(API + path, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(payload),
@@ -48,8 +50,10 @@ async function ask(req: PrebakeRequest): Promise<{ text: string; decorative: boo
 }
 
 async function main() {
-  if (!WORKER) {
-    console.error('Set WORKER_URL to your deployed Worker, e.g. https://exorcist-ai.<you>.workers.dev');
+  const health = await fetch(`${API}/health`).then((r) => r.json()).catch(() => null) as { groq?: boolean } | null;
+  if (!health?.groq) {
+    console.error(`${API}/health reports no Groq key. Add GROQ_API_KEY to apps/web/.env.local and restart pnpm dev,`);
+    console.error('or set API_URL to your Vercel deployment, e.g. API_URL=https://<project>.vercel.app/api');
     process.exit(1);
   }
 

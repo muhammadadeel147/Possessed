@@ -1,12 +1,12 @@
 /**
- * Cloud provider — calls the exorcist-ai Worker (Groq first, Workers AI fallback).
+ * Cloud provider — calls the /api server function, which proxies to Groq.
  * 15 s timeout. A 429 marks the provider exhausted for 10 minutes.
  */
 
 import type { AiAnswer, AiProvider, ElementRequest, ImageRequest } from '../types';
 
 export interface CloudOptions {
-  /** Worker base URL, e.g. https://exorcist-ai.<you>.workers.dev */
+  /** API base URL: '/api' in the web app, or https://<project>.vercel.app/api from the extension. */
   endpoint: string;
   fetch?: typeof fetch;
   timeoutMs?: number;
